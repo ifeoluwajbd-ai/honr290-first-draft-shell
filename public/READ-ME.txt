@@ -1,9 +1,0 @@
-When the River Is the Only Choice
-HONR 290 Project 4 | First-draft website shell | Ifeoluwa Ajibade
-
-Extract the complete ZIP. Inside the honr290-first-draft-shell folder, open index.html in a browser. Keep the assets folder and seven HTML pages together. The site opens offline. External references and campus resources require internet access.
-
-For Blackboard, upload the original ZIP as your first draft. Tell your instructor to extract it and open index.html. This file package works without a ChatGPT account.
-
-Working: site navigation, mobile menu, documentary chapter links, expandable research panels, sample cited hero photograph, source links, action links and email contact.
-Planned: full chapter narration, comparison outcomes, research summaries, additional photographs, gallery metadata, map and discussion handout. Bracketed text marks these spaces.
