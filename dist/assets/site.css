@@ -13,3 +13,24 @@
 .chapter-tile { min-height: 8rem; display: flex; align-items: center; }
 .chapter-tile .tile-body { width: 100%; }
 .about-text { grid-template-columns: minmax(0, 48rem); }
+
+.home-thesis {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  padding-block: clamp(3.75rem, 8vw, 7.75rem);
+  border-bottom: 1px solid var(--edge);
+}
+.home-thesis .section-title { margin-top: .55rem; max-width: 13ch; }
+.home-thesis > div + div { max-width: 36rem; font-size: clamp(1.08rem, 1.8vw, 1.32rem); }
+.home-thesis > div + div p:first-child { margin-top: 0; }
+.home-thesis .underlink { font-size: 1rem; }
+.classroom { max-width: 57rem; padding-bottom: 4rem; }
+.guide-steps { padding-inline-start: 1.55rem; }
+.guide-steps li { padding-block: 1rem; border-top: 1px solid var(--edge); }
+.guide-steps h2 { font-family: var(--serif); font-weight: 400; font-size: 1.65rem; margin: 0; }
+@media (max-width: 680px) { .home-thesis { grid-template-columns: 1fr; gap: 1.2rem; } }
+@media print { .classroom { width: 100%; } .site-header, .site-footer { display: none; } }
+
+.hero-copy .hero-dek { max-width: 49ch; }

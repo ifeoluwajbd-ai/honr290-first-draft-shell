@@ -8,5 +8,6 @@
     "deploymentEnabled": {
       "publication": false
     }
-  }
+  },
+  "ignoreCommand": "test \"$RIVER_PUBLICATION_PROJECT\" != 1"
 }

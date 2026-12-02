@@ -10,7 +10,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "alt": "Morning light glitters across the Bakin Kogi River between dark banks.",
     "context": "Bakin Kogi River at sunrise, Zangon Kataf, Kaduna State. Àlàáfíà is fictional.",
-    "changes": "Resized and converted to WebP. Display crop and dark overlay on the opening."
+    "changes": "Resized and converted to WebP. Display crop and dark overlay on the opening.",
+    "date": "17 February 2023"
   },
   "broken": {
     "file": "broken.webp",
@@ -23,7 +24,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "alt": "A hand pump stands on a concrete base with two tires resting against it.",
     "context": "A borehole identified as nonfunctional by the photographer. This is a documentary reference for the fictional scene.",
-    "changes": "Resized and converted to WebP."
+    "changes": "Resized and converted to WebP.",
+    "date": "13 September 2017"
   },
   "facility": {
     "file": "facility.webp",
@@ -36,7 +38,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "alt": "Four taps mounted on a concrete community water point.",
     "context": "A documented community water point. The photograph provides context for the fictional scene.",
-    "changes": "Resized and converted to WebP. May be display-cropped on wide screens."
+    "changes": "Resized and converted to WebP. May be display-cropped on wide screens.",
+    "date": "4 April 2023"
   },
   "collection": {
     "file": "collection.webp",
@@ -49,7 +52,8 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "alt": "Women gather beside buckets and jerrycans at a water collection point.",
     "context": "Water collection in northern Nigeria. The people pictured are outside Amina’s fictional story.",
-    "changes": "Resized and converted to WebP."
+    "changes": "Resized and converted to WebP.",
+    "date": "19 December 2024"
   },
   "bucket": {
     "file": "bucket.webp",
@@ -62,7 +66,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "alt": "Water is poured from a dark container into a bucket.",
     "context": "A close-up of water being poured into a bucket in a Nigerian household setting.",
-    "changes": "Resized and converted to WebP."
+    "changes": "Resized and converted to WebP.",
+    "date": "25 April 2026"
   },
   "riverFetch": {
     "file": "riverFetch.webp",
@@ -88,7 +93,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "alt": "A woman prepares ingredients in a blue bowl.",
     "context": "Food preparation in the Niger Delta, documented in the context of communal meals.",
-    "changes": "Resized and converted to WebP. May be display-cropped on wide screens."
+    "changes": "Resized and converted to WebP. May be display-cropped on wide screens.",
+    "date": "3 August 2019"
   },
   "walk": {
     "file": "walk.webp",
@@ -101,7 +107,8 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "alt": "Two people carry pale containers on their heads past low buildings.",
     "context": "Carrying water in northern Nigeria. The distance traveled is undocumented.",
-    "changes": "Resized and converted to WebP."
+    "changes": "Resized and converted to WebP.",
+    "date": "19 December 2024"
   },
   "distance": {
     "file": "distance.webp",
@@ -114,7 +121,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "alt": "Children carry buckets along an unpaved road.",
     "context": "Children carrying water home in Nigeria, as described by the photographer.",
-    "changes": "Resized and converted to WebP."
+    "changes": "Resized and converted to WebP.",
+    "date": "14 March 2026"
   },
   "pump": {
     "file": "pump.webp",
@@ -127,7 +135,8 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "alt": "A metal hand pump on a concrete platform surrounded by grass.",
     "context": "A hand-operated borehole pump in Irawo, Atisbo Local Government Area, Oyo State.",
-    "changes": "Resized and converted to WebP. May be display-cropped on wide screens."
+    "changes": "Resized and converted to WebP. May be display-cropped on wide screens.",
+    "date": "28 June 2026"
   },
   "meetingActual": {
     "file": "meetingActual.webp",
@@ -392,5 +401,47 @@
     "context": "Tinda Village, Gombe State. Plate 1D shows the physical appearance of well water.",
     "changes": "Individual photograph extracted from Plate 1 (p. 79), converted to WebP. The journal credits the article to Wada et al.",
     "provider": "Wada et al., Plate 1"
+  },
+  "shakwatu": {
+    "file": "shakwatu.webp",
+    "width": 900,
+    "height": 1200,
+    "title": "Public Borehole at Shakwatu Village, Shiroro, Niger State, Nigeria",
+    "author": "InfantjournalistMMB",
+    "source": "https://commons.wikimedia.org/wiki/File:Public_Borehole_at_Shakwatu_Village,_Shiroro,_Niger_State,_Nigeria.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "alt": "Public borehole at Shakwatu village.",
+    "context": "The photographer identifies this public borehole in Shakwatu, Shiroro LGA, Niger State. The record establishes the facility’s presence in December 2022. Operating condition and water quality are unreported.",
+    "date": "2022-12-25",
+    "changes": "Resized and converted to WebP. May be display-cropped in the collection."
+  },
+  "atakmawai": {
+    "file": "atakmawai.webp",
+    "width": 1200,
+    "height": 800,
+    "title": "A girl fetching water in Borehole in Atakmawai village, Kaduna",
+    "author": "Holiness Istifanus",
+    "source": "https://commons.wikimedia.org/wiki/File:A_girl_fetching_water_in_Borehole_in_Atakmawai_village,_Kaduna.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "A girl collecting water at a borehole.",
+    "context": "The photographer documents a girl collecting water at a borehole in Atakmawai village, Kaduna State. The scene records who is collecting water at that moment. It gives no journey time or household estimate.",
+    "date": "2026-07-04",
+    "changes": "Resized and converted to WebP. May be display-cropped in the collection."
+  },
+  "kagarawal": {
+    "file": "kagarawal.webp",
+    "width": 900,
+    "height": 1200,
+    "title": "Solar borehole located in Kagarawal community, Gombe 01",
+    "author": "M. A Matawalle",
+    "source": "https://commons.wikimedia.org/wiki/File:Solar_borehole_located_in_Kagarawal_community,_Gombe_01.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "A solar borehole installation in Kagarawal.",
+    "context": "The photographer locates this solar borehole in Kagarawal, Shamaki Ward, Gombe LGA. It illustrates one way of powering a borehole in Gombe State. The Tinda field study took place elsewhere in the state.",
+    "date": "2023-12-13",
+    "changes": "Resized and converted to WebP. May be display-cropped in the collection."
   }
 }

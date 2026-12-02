@@ -27,7 +27,7 @@ def read_chapter(number):
     return scenes
 
 
-def build_documentary(nav, foot):
+def build_documentary(nav, foot, metadata):
     chapters = [read_chapter(number) for number in range(1, 6)]
     photos = json.loads((SOURCE.parent / 'content' / 'photos.json').read_text())
     for photo in photos.values():
@@ -48,7 +48,7 @@ def build_documentary(nav, foot):
 <meta name="description" content="Follow Amina through five chapters of a photographic documentary about the choices surrounding water access in rural Nigeria.">
 <meta property="og:type" content="article"><meta property="og:title" content="When the River Is the Only Choice">
 <meta property="og:description" content="A photographic documentary on rural Nigerian water access by Ifeoluwa Ajibade.">
-<meta property="og:image" content="../images/river.webp">
+{metadata}
 <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../documentary-assets/documentary.css">
 <script defer src="../assets/site.js"></script><script defer src="../documentary-assets/reader.js"></script>
 </head><body>
@@ -58,7 +58,7 @@ def build_documentary(nav, foot):
 <nav aria-label="Documentary sections"><a href="#chapters">Chapters</a><a href="#study-locations">Study locations</a><a href="#research">Research</a><a href="#credits">Photo credits</a><a class="take-action-nav" href="#take-action">TAKE ACTION</a></nav>
 <div class="reading-line" aria-hidden="true"></div></div>
 <main id="main" tabindex="-1">{story}</main>
-<footer><span>Ifeoluwa Ajibade · HONR 290 · Towson University</span>
-<a href="../downloads/documentary.html" download>Download the earlier offline edition</a>
+<footer><span>Independent publication by Ifeoluwa Ajibade</span>
+
 <a href="#opening">Back to the opening</a></footer></div>{foot}
 </body></html>'''

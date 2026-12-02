@@ -1,22 +1,39 @@
 # When the River Is the Only Choice
 
-A seven-page educational publication by Ifeoluwa Ajibade, developed for Towson University’s HONR 290. The map is part of the Photo Journal. Visible photographs have one placement across the publication. Journal records preserve permanent credit links and point readers to the photograph in context.
+An independent photographic documentary by Ifeoluwa Ajibade about water access in rural Nigeria. This repository’s `publication` branch contains the review edition. The instructor’s deployed first draft uses `main`, preserved under `backup/instructor-draft-before-publication`.
 
-## Review on your computer
+## Review
 
-Extract the entire ZIP, then open dist/index.html in a browser. Keep the folders together. The documentary, photographs, research, and map geography are included locally. External reading, advocacy links, and the optional street layer require internet access. The Contact page prepares an email in the visitor’s email app. A text download is available if an email app is unavailable.
+Download the ZIP for the private `publication` branch, extract the whole folder, and open `dist/index.html` in a browser. The documentary, photographs, local map, and research are included. Internet access is needed for original sources and the optional street layer.
 
-## Editing
+To serve the checked-in build locally:
 
-The publication uses static HTML, CSS and JavaScript. The prepared dist folder can be hosted directly. To regenerate HTML after edits, install Python 3 and Node.js, then run:
+```sh
+python3 -m http.server 3000 --bind 127.0.0.1 --directory dist
+```
 
-    python3 build.py
-    python3 verify.py
+## Edit and verify
 
-Edit the main pages in build.py, the five chapters in documentary-source/, cited findings and action resources in evidence.py, and the archive in journal.py. The shared photographic catalog is content/photos.json. The editor’s address is in content/contact.json. The downloadable standalone documentary is the preserved preceding edition. Its embedded assets are independent of edits to the publication.
+Use Python 3.9 or newer and Node.js to regenerate the site, then review the affected pages:
 
-The map’s accessible location records and references are in map-fragment.html. The bundled Leaflet library, geographic outlines, map behavior, and optional online background configuration are in dist/map-assets/. Preserve geographic precision and source links when adding places. The rest of the shared styles, photos and scripts under dist/ are maintained source assets as well as release files. Keep a copy of the whole project.
+```sh
+python3 build.py
+python3 verify.py
+```
 
-## Public hosting after editorial approval
+- Home, About, Contact, and common page metadata live in `build.py`.
+- The five chapters and fictional comparisons live in `documentary-source/`.
+- Study summaries, original citations, advocacy resources, and the discussion guide live in `evidence.py`.
+- Photo sources, credit, license, verified dates and captions are in `content/photos.json` and `journal.py`. Keep photographs in `dist/images/` and give each photo one visual placement. Credit pages link readers to that placement.
+- Map records live in `map-fragment.html`. Offline boundaries, attribution, and Leaflet live in `dist/map-assets/`. Preserve the distinction between a named locality, an approximate study area, and a published coordinate.
+- The bundled styles and scripts under `dist/` are maintained source assets. HTML in `dist/` is generated.
 
-Upload the contents of dist/ as a static website on Cloudflare Pages, or use the same directory on another static host. Keep paths and folder names intact to preserve entry links. No database, form-processing account or API key is required for the bundled research map. Before public release, review the contact address, credits, third-party links and tile-provider terms for the expected traffic. Configure a suitable provider or leave the online layer disabled for higher traffic. Check the map on the actual public domain. Rebuild and verify the final output before publishing. Preserve the photo licenses and dataset acknowledgments. The project ZIP does not include private survey files.
+Read [EDITORIAL.md](EDITORIAL.md) for the editorial changes and evidence policy.
+
+## Prepare the separate Vercel project after editorial approval
+
+1. In the Vercel account that will own the publication, check the project name `whentheriveristheonlychoice`, then `when-the-river`, then `theriverdocumentary`. HTTP checks returned `DEPLOYMENT_NOT_FOUND` for all three. Availability is confirmed only when Vercel accepts a name or domain assignment for that account.
+2. Import the existing private GitHub repository into a **new** Vercel project. Grant Vercel access to that repository if needed. Choose the repository root, the **Other** framework preset, and the `publication` production branch. The versioned output directory is `dist`, with no Vercel build or install command.
+3. Set the non-secret project environment variable `RIVER_PUBLICATION_PROJECT=1` in the **new project only**. The branch’s ignored-build command skips deployments for any project without that marker, including the original Vercel project if it sees this branch. The branch currently also disables all Vercel Git deployments while the edition awaits approval.
+4. Once the selected HTTPS address is confirmed and the edition is approved, run `python3 build.py --public-origin https://<confirmed-host>` and `python3 verify.py`. That build writes the sitemap, canonical URLs, social preview metadata, and indexing rules. In the same branch, remove the temporary `git.deploymentEnabled.publication` flag from `vercel.json`. Push the release commit to `publication`.
+5. In the new project, confirm a production deployment from `publication`. Verify the homepage, chapter links, map, photos, sitemap and social metadata without signing in. Leave `main` and the existing draft project alone.

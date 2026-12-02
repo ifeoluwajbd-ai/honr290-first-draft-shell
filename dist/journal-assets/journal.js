@@ -3,6 +3,7 @@
   const form = document.getElementById('jr-filters');
   if (!form) return;
   const cards = Array.from(document.querySelectorAll('#jr-grid .jr-card'));
+  const collections = Array.from(document.querySelectorAll('.jr-collection'));
   const count = document.getElementById('jr-count');
   const empty = document.getElementById('jr-empty');
   const filters = Array.from(form.querySelectorAll('select'));
@@ -20,6 +21,9 @@
     for (const card of cards) {
       card.hidden = !filters.every(field => !field.value || card.dataset[field.name] === field.value);
       if (!card.hidden) found++;
+    }
+    for (const collection of collections) {
+      collection.hidden = !collection.querySelector('.jr-card:not([hidden])');
     }
     count.textContent = found + (found === 1 ? ' photograph' : ' photographs');
     empty.hidden = found !== 0;
@@ -42,6 +46,14 @@
   });
   form.addEventListener('submit', event => event.preventDefault());
   window.addEventListener('popstate', restore);
+  window.addEventListener('hashchange', () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.closest('.jr-collection')?.hidden || target?.matches('.jr-card[hidden]')) {
+      for (const field of filters) field.value = '';
+      save();
+      target.scrollIntoView();
+    }
+  });
   restore();
   form.hidden = false;
 })();

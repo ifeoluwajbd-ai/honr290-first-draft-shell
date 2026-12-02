@@ -92,6 +92,18 @@ RECORDS = {
         'The photographer identifies the carts as belonging to water vendors. Aikowe and Mazancová’s research in Kogi examines how households choose their sources. This photograph has no documented connection to the people in that study.', 5),
     'carry': Record('Collecting at a public borehole', BROAD, BROAD, COLLECT, 'ordinioha', THEMATIC,
         'The photographer documents water collection at a borehole. Ordinioha examined how reliably facilities worked in selected riverine communities. The photograph does not identify one of those facilities.', 3),
+    'broken': Record('A borehole out of use', BROAD, BROAD, SYSTEM, 'ordinioha', THEMATIC,
+        'The creator identifies this borehole as nonfunctional. This image supplies a concrete example of the condition the Niger Delta inventory measured elsewhere.', 3),
+    'community': Record('An August Meeting', BROAD, BROAD, WORK, 'isukuru', THEMATIC,
+        'The source identifies an August Meeting, where Igbo women gather to discuss community development. The agenda in this particular photograph does not establish a water project.', 4),
+    'facility': Record('A community water point', BROAD, BROAD, SYSTEM, 'ordinioha', THEMATIC,
+        'The photograph documents a water point. The facility survey shows why a photograph of installed taps needs separate evidence about operation and maintenance.', 5),
+    'shakwatu': Record('A public borehole in Shakwatu', 'Niger State', 'Shakwatu village, Shiroro LGA, Niger State', SYSTEM, 'ordinioha', THEMATIC,
+        'An inventory starts by documenting what exists. Ordinioha went further and inspected whether facilities were working in a different set of communities in the Niger Delta.', 3),
+    'atakmawai': Record('Collecting water in Atakmawai', 'Kaduna State', 'Atakmawai village, Kaduna State', COLLECT, 'aikowe', THEMATIC,
+        'The photograph documents collection at one borehole. The Kogi study examined why households in three other areas chose among sources, including the time and distance involved.', 2),
+    'kagarawal': Record('A solar borehole in Kagarawal', GOMBE, 'Kagarawal, Shamaki Ward, Gombe LGA, Gombe State', SYSTEM, 'wada', REGIONAL,
+        'The solar installation is documented elsewhere in Gombe State. The Tinda case study records a different set of sources and the affordability of packaged water there.', 5),
     'transport': Record('Jerrycans in a cart', BROAD, BROAD, MOVE, 'aikowe', THEMATIC,
         'Travel to a water source was part of the Kogi household study. This photograph documents one means of moving water in Nigeria, without identifying a particular route or destination.', 2),
 }
@@ -120,7 +132,7 @@ def card(key, record, photo, featured):
         {plate}<div class="jr-card-copy">
           <p class="jr-place">{escape(record.place)}</p>
           <h3>{escape(record.title)}</h3>
-          <p class="jr-byline">{escape(photo["author"])} <span aria-hidden="true">·</span> {escape(photo["license"])}</p>
+          <p class="jr-caption">{escape(record.connection)}</p><p class="jr-byline">{escape(photo["author"])} <span aria-hidden="true">·</span> {escape(photo["license"])}</p>
         </div>
       </a>
     </li>'''
@@ -140,6 +152,7 @@ def entry(record, photo, placement):
                           + ('Locate Tinda on the map' if record.relation == SITE else 'View the related study area on the map') + '</a>')
     source_link = f'<a href="{attr(photo["source"])}">{original_label}</a>'
     photo_label = "See the photograph in the publication" if placement.startswith("../../") else original_label
+    date = f'<div><dt>Date</dt><dd>{escape(photo["date"])}</dd></div>' if photo.get('date') else ''
     subject = escape(record.subject)
     return f'''<article class="jr-entry">
       <header class="jr-entry-intro">
@@ -165,7 +178,7 @@ def entry(record, photo, placement):
           <dl>
             <div><dt>Original title</dt><dd>{escape(photo['title'])}</dd></div>
             <div><dt>{'Published credit' if record.relation == SITE else 'Creator'}</dt><dd>{escape(photo['author'])}</dd></div>
-            <div><dt>Location</dt><dd>{escape(record.place)}</dd></div>
+            <div><dt>Location</dt><dd>{escape(record.place)}</dd></div>{date}
             <div><dt>Source</dt><dd>{source_link}</dd></div>
             <div><dt>Reuse license</dt><dd><a href="{attr(photo["licenseUrl"])}">{escape(photo["license"])}</a></dd></div>
             <div><dt>Image preparation</dt><dd>{escape(photo['changes'])} The publication may crop the image for display.</dd></div>
@@ -182,10 +195,20 @@ def build(photos, placements):
     # Keep previously shared records available while curating the gallery.
     archive_only = {'borno', 'meetingActual', 'transport'}
     keys = [key for key in RECORDS if key not in archive_only]
-    leads = [key for key in keys if key not in placements]
-    references = [key for key in keys if key in placements]
-    features = [card(key, RECORDS[key], photos[key], key in placements) for key in leads + references]
-    records = list(RECORDS.values())
+    collections = [
+        ('sources', 'At the source', 'The Tinda study photographed water sources and samples. These records show what researchers saw. The measurements, alongside the photographs, establish water quality.',
+         ['tinda0','tinda1','tinda2','tinda3','welltool','riverFetch','orle','river','riverEnd','agbere','etche','lokoja']),
+        ('journey', 'The work of getting water', 'Vessels, carts and hands record the work between a source and a household. Each entry describes how much is known about that particular journey.',
+         ['atakmawai','collection','walk','distance','gombe','vendors','carry','bucket','household']),
+        ('repair', 'Building and keeping water working', 'A pump, a new installation and a public opening can show different stages of a water project. Condition, water quality and who can make repairs require separate evidence.',
+         ['shakwatu','pump','broken','drill','kagarawal','community','facility','commission']),
+    ]
+    sections = []
+    for slug, title, description, collection_keys in collections:
+        cards = ''.join(card(key, RECORDS[key], photos[key], key in placements)
+                        for key in collection_keys if key in keys)
+        sections.append(f'<section class="jr-collection" id="{slug}"><header><h3>{escape(title)}</h3><p>{escape(description)}</p></header><ul class="jr-grid">{cards}</ul></section>')
+    records = [RECORDS[key] for key in keys]
     archive = f'''<header class="jr-hero">
       <div class="jr-hero-copy">
         <h1>Photo Journal</h1>
@@ -197,7 +220,6 @@ def build(photos, placements):
         <figcaption><a href="../photos/tinda0/index.html">Main water source, Tinda Village · Plate 1A</a><span>{escape(hero['author'])} / {make_links(hero)}</span></figcaption>
       </figure>
     </header>
-    <!--MAP-->
     <section class="jr-archive" id="photographs" aria-labelledby="jr-archive-title">
       <div class="jr-archive-intro"><h2 id="jr-archive-title">The photographs</h2>
       <p>Browse documented water sources, transport and infrastructure. Each record includes a caption, the creator’s credit and a link to the photograph in the publication.</p></div>
@@ -209,7 +231,22 @@ def build(photos, placements):
       </form>
       <p class="jr-count" id="jr-count" role="status">{len(keys)} photographs</p>
       <p class="jr-empty" id="jr-empty" hidden>No photographs match these filters. Choose another place or subject, or clear the filters.</p>
-      <ul class="jr-grid" id="jr-grid">{''.join(features)}</ul>
+      <nav class="jr-collection-jumps" aria-label="Photographic collections">
+        <a href="#sources">At the source</a><a href="#journey">The work of getting water</a><a href="#repair">Building and keeping water working</a>
+      </nav>
+      <div id="jr-grid">{''.join(sections)}</div>
+    </section>
+    <!--MAP-->
+    <section class="jr-archive jr-reported" aria-labelledby="reported">
+      <h2 id="reported">Photographic reporting from the field</h2>
+      <p>Open the original reports to see the photographs with their full captions and publication credits.</p>
+      <dl>
+        <div><dt><a href="https://www.unicef.org/nigeria/stories/enduring-until-nightfall">When a river is the available source</a></dt><dd>Opeyemi Olagunju, UNICEF Nigeria, July 2025. In Nabuken, Adamawa State, the report describes river collection, dry-season shortages and disruptions to school routines.</dd></div>
+        <div><dt><a href="https://www.unicef.org/nigeria/stories/back-life">Paying for a repair in Shanga</a></dt><dd>Folashade Adebayo, UNICEF Nigeria, March 2023. The report follows the consequences of a borehole breakdown in Yobe State and efforts to finance the repair.</dd></div>
+        <div><dt><a href="https://www.unicef.org/nigeria/stories/pioneering-progress">Mariam Ibrahim, borehole mechanic</a></dt><dd>Folashade Adebayo, UNICEF Nigeria, June 2023. In and around Biu, Borno State, Ibrahim repairs hand pumps and describes a fault that can take a supply out of use.</dd></div>
+        <div><dt><a href="https://www.unicef.org/nigeria/stories/getting-clean-water-wheelchair">A water point within reach</a></dt><dd>Oluwatosin Akingbulu, UNICEF Nigeria, July 2018. Reporting from Binginde Share, Kano State, describes accessible water collection and the committee responsible for maintenance.</dd></div>
+        <div><dt><a href="https://www.unicef.org/nigeria/stories/mitigating-effects-climate-change-water-access-and-quality-nigeria">Water points in places that flood</a></dt><dd>UNICEF Nigeria. The report shows raised collection points in flood-prone communities and solar-powered infrastructure in Ekpo Igbide, Delta State.</dd></div>
+      </dl>
     </section>'''
     return archive, {
         key: entry(record, photos[key], placements.get(key, photos[key]['source'] if key in archive_only

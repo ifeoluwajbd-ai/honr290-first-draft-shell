@@ -1,4 +1,4 @@
-"""Evidence and action pages for the private River publication."""
+"""Evidence, action and classroom pages for the River publication."""
 from html import escape
 
 
@@ -26,7 +26,7 @@ STUDIES = [
          method='The team observed water collection in Tinda, in Dukku Local Government Area, and tested water samples. Plate 1 in the paper shows the main source, the well and two samples.',
          limit='The results belong to the sources tested during the study. The village coordinates identify Tinda as a community. The researchers did not give a separate coordinate for the well.',
          citation='Wada, Ojima Z., et al. “Dependence of Rural Communities on Unsafe Water Sources – Case Study of Tinda Village, Northeastern Nigeria.” International Journal of Environment and Climate Change, vol. 11, no. 2, 2021, pp. 76–87.',
-         url='https://journalijecc.com/index.php/IJECC/article/view/396', doi='10.9734/IJECC/2021/v11i230364',
+         url='https://journalijecc.com/index.php/IJECC/article/view/396', doi='10.9734/IJECC/2021/v11i230364', alternate=('https://hal.science/hal-05268312','Author archive'),
          links=[photo('tinda1','View the photographed well'), map_at('place=tinda','Locate Tinda'),chapter(1,'Read The Empty Bucket')]),
     dict(key='aikowe', area='kogi', topics='sources planning', location='Eastern Kogi State', year='2021', authors='Aikowe and Mazancová',
          title='Households in the same area can have different options',
@@ -42,7 +42,7 @@ STUDIES = [
          method='The authors collected water from three midstream stations per river during wet and dry periods from October 2016 through September 2017. They measured physical and chemical properties and combined them in a water-quality index.',
          limit='The five published coordinates locate the rivers studied. The measurements describe the sampling period. The archive’s photograph of the River Orle near Auchi gives regional context. Its exact relationship to the study sites is unconfirmed.',
          citation='Beshiru, Abeni, et al. “Assessment of Water Quality of Rivers That Serve as Water Sources for Drinking and Domestic Functions in Rural and Pre-Urban Communities in Edo North, Nigeria.” Environmental Monitoring and Assessment, vol. 190, no. 7, 2018, article 387.',
-         url='https://link.springer.com/article/10.1007/s10661-018-6771-7', doi='10.1007/s10661-018-6771-7',
+         url='https://link.springer.com/article/10.1007/s10661-018-6771-7', doi='10.1007/s10661-018-6771-7', alternate=('https://pubmed.ncbi.nlm.nih.gov/29886512/','PubMed record'),
          links=[map_at('region=edo-north','Locate the five rivers'),photo('orle','View the regional River Orle photograph'),chapter(1,'Read The Empty Bucket')]),
     dict(key='ordinioha', area='delta', topics='facilities quality', location='Bayelsa and Rivers states', year='2011', authors='B. Ordinioha',
          title='How many water facilities were still working?',
@@ -76,13 +76,23 @@ STUDIES = [
          citation='Olagunju, Opeyemi. “Enduring until Nightfall.” UNICEF Nigeria, 14 July 2025.',
          url='https://www.unicef.org/nigeria/stories/enduring-until-nightfall',
          links=[map_at('place=nabuken','Locate the reporting area'),chapter(2,'Read The Cost of a Choice')]),
+    dict(key='adebayo', area='yobe', topics='facilities planning', location='Shanga, Yobe State', year='2023', authors='Folashade Adebayo',
+         title='What happens while a borehole is out of service?',
+         finding='UNICEF Nigeria reported that when a main borehole in Shanga stopped working, demand shifted to smaller boreholes. The community head described queues and disruption to household routines. The report follows efforts to finance the repair.',
+         method='A March 2023 journalistic account based on local testimony and description of a repair-credit scheme.',
+         limit='The report follows one breakdown. It offers a documented comparison for Amina’s fictional episode. The account gives no estimate of how often facilities fail in Yobe.',
+         citation='Adebayo, Folashade. “Back to life.” UNICEF Nigeria, 28 March 2023.',
+         url='https://www.unicef.org/nigeria/stories/back-life',
+         links=[chapter(3,'Read The Borehole That Stopped Working'),('../photo-journal/index.html#reported','Explore original photo reporting')]),
 ]
 
 
 def _record(study):
-    source_links = [a(study['url'], 'Read the original ' + ('reporting' if study['key']=='olagunju' else 'article'))]
+    source_links = [a(study['url'], 'Read the original ' + ('reporting' if study['key'] in {'olagunju','adebayo'} else 'article'))]
     if 'doi' in study:
         source_links.append(a('https://doi.org/'+study['doi'], 'DOI '+study['doi']))
+        if study['key'] in {'wada','isukuru'}:
+            source_links.append(a('https://api.crossref.org/works/'+study['doi'], 'Crossref citation record'))
     if 'alternate' in study:
         source_links.append(a(*study['alternate']))
     metric = ''
@@ -101,17 +111,35 @@ def research():
     return f'''<div class="re-page page-width"><header class="re-header"><div><h1>Research &amp; Evidence</h1>
     <p class="intro">What could people reach? What did the water tests show? Who could get a broken pump working again? Follow the evidence behind Amina’s story, one place at a time.</p></div>
     <figure id="photo-tinda1"><img src="../images/tinda1.webp" width="706" height="767" alt="An open circular well with a low concrete rim in Tinda Village."><figcaption>Tinda Village, Gombe State. Plate 1B from Wada and colleagues. <a href="../photos/tinda1/index.html">Photograph and credit</a></figcaption></figure></header>
-    <form class="re-filters" hidden aria-label="Filter evidence"><label>Place<select name="area"><option value="">All places</option><option value="gombe">Tinda, Gombe</option><option value="kogi">Eastern Kogi</option><option value="edo">Edo North</option><option value="delta">Riverine Niger Delta</option><option value="adamawa">Nabuken, Adamawa</option><option value="national">Nigeria-wide reviews</option></select></label>
-    <label>Issue<select name="topic"><option value="">All issues</option><option value="sources">Household access and source choice</option><option value="quality">Water quality</option><option value="facilities">Facility reliability</option><option value="planning">Planning and participation</option></select></label><button type="reset">Clear filters</button><output aria-live="polite">7 sources</output></form>
+    <section class="evidence-brief" id="access" aria-labelledby="access-title">
+    <div><p class="kicker">Research synthesis</p><h2 id="access-title">What would make water usable tomorrow?</h2>
+    <p>A water facility counts as infrastructure when it exists. For a household to rely on it, people still need to reach it, afford to use it, and find it working when they arrive.</p></div>
+    <dl><div><dt>Can households afford it?</dt><dd>Wada and colleagues reported that packaged borehole water was available in Tinda, though ordinary residents could rarely afford it. <a href="#source-wada">Read the Tinda case study</a></dd></div>
+    <div><dt>Can people reach it?</dt><dd>Aikowe and Mazancová studied travel, collection time, source availability, and water quality across three eastern Kogi local government areas. <a href="#source-aikowe">Read the household study</a></dd></div>
+    <div><dt>Will it be working?</dt><dd>Of 374 facilities inventoried in selected Niger Delta communities, 89 were working when assessed and 285 were nonfunctional. <a href="#source-ordinioha">Read the facility inventory</a></dd></div>
+    <div><dt>Who can act when it fails?</dt><dd>Isukuru and colleagues recommend cooperation among government, residents, researchers, and civil society. Read the review alongside the facility inventory to ask who has the authority, funding, and technical capacity to respond. <a href="#source-isukuru">Read the research review</a></dd></div></dl>
+    <p class="brief-scope">The studies cover different places, samples, and periods. The facility inventory describes surveyed sites at the time of assessment.</p>
+    </section>
+    <form class="re-filters" hidden aria-label="Filter evidence"><label>Place<select name="area"><option value="">All places</option><option value="gombe">Tinda, Gombe</option><option value="kogi">Eastern Kogi</option><option value="edo">Edo North</option><option value="delta">Riverine Niger Delta</option><option value="adamawa">Nabuken, Adamawa</option><option value="yobe">Shanga, Yobe</option><option value="national">Nigeria-wide reviews</option></select></label>
+    <label>Issue<select name="topic"><option value="">All issues</option><option value="sources">Household access and source choice</option><option value="quality">Water quality</option><option value="facilities">Facility reliability</option><option value="planning">Planning and participation</option></select></label><button type="reset">Clear filters</button><output aria-live="polite">{len(STUDIES)} sources</output></form>
     <p class="re-empty" hidden>No sources match this combination. Choose another place or issue, or clear the filters.</p>{records}
     </div><script defer src="../evidence-assets/filter.js"></script>'''
 
 
 def action():
     return '''<div class="re-page ea-action page-width"><header class="re-header"><div><h1>Beyond Awareness</h1><p class="ea-subhead">Take Action</p>
-    <p class="intro">What can you do from Towson? Bring one photograph and one study to a club meeting. Give the group time to look at the photograph, then read what researchers learned there.</p></div>
+    <p class="intro">Bring a photograph and a study to a class, community group, or campus meeting. Start with a practical question about who can respond when a water system breaks. <a href="../classroom/index.html">Use the discussion guide</a>.</p></div>
     <figure id="photo-commission"><img width="1560" height="1200" src="../images/commission.webp" alt="Residents and organizers gather around a water point with a blue basin."><figcaption>A tap-water project opening in Fudawa/Gondola, Jos, Plateau State. Photograph by Dejazzeez. <a href="../photos/commission/index.html">Photograph and credit</a></figcaption></figure></header>
     <div class="ea-panels"><article><div class="ea-art ea-voice" aria-hidden="true"><span>“</span></div><div class="ea-copy"><p class="re-place">Advocate</p><h2>WaterAid Nigeria</h2><p>WaterAid Nigeria’s advocacy resources explain how to share evidence about water, sanitation and hygiene (WASH), raise awareness, and ask government decision makers about accountability.</p><p>Choose one of its resources to read with your organization. What change does it call for? Who has the authority to act?</p><a href="https://www.wateraid.org/ng/get-involved/become-wash-advocate">Explore WASH Advocacy Opportunities</a></div></article>
     <article><div class="ea-art ea-giving" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="ea-copy"><p class="re-place">Donate &amp; Fundraise</p><h2>Support WaterAid’s Work</h2><p>WaterAid America offers U.S. supporters ways to donate, organize a school fundraising event or create a personal campaign. If you work, you can also check whether your employer matches donations.</p><p>Donations generally support WaterAid’s wider work. These links carry no guarantee of funding a specific Nigerian village or facility.</p><a href="https://www.wateraid.org/us/">Support WaterAid’s Work</a><ul class="ea-link-list"><li><a href="https://www.wateraid.org/us/frequently-asked-questions">Read the supporter FAQ</a></li><li><a href="https://www.wateraid.org/us/plan-your-own-fundraising">Plan a fundraiser</a></li><li><a href="https://www.wateraid.org/us/employer-matched-giving">Explore employer matching</a></li></ul></div></article>
     <article><div class="ea-art ea-campus" aria-hidden="true"><i></i><i></i><i></i></div><div class="ea-copy"><p class="re-place">Take action on campus</p><h2>Take the Conversation to Campus</h2><p>If you’re in Towson’s Student Environmental Organization, Environmental Science and Studies Club, or another campus group, share a chapter at your next meeting. Invite members to plan an awareness discussion or take part in a student-led fundraiser supporting WaterAid.</p><p>Explore existing ways to get involved at Towson. This independent project has no endorsement or partnership from the university or its student organizations.</p><ul class="ea-link-list"><li><a href="https://www.towson.edu/about/sustainability/getinvolved/">Explore Towson Sustainability Opportunities</a></li><li><a href="https://www.towson.edu/social-impact/community-engagement.html">Explore Towson Community Engagement</a></li></ul></div></article></div>
     <section class="ea-discussion"><h2>One question for your next meeting</h2><blockquote>Who should be responsible for keeping a public water facility working after it has been repaired?</blockquote><p>Read the question in Amina’s story, then look at the facility inventory from the Niger Delta. Ask which responsibilities residents could share and which would require funding or technical support.</p><div class="re-links"><a href="../documentary/index.html#chapter-3">Read Chapter 3</a><a href="../research/index.html#source-ordinioha">Read the facility study</a></div></section></div>'''
+
+
+def classroom():
+    return """<div class="page-width classroom"><header class="editorial-intro"><p class="kicker">For educators and reading groups</p>
+    <h1>Who keeps the water flowing?</h1><p class="intro">A 25-minute discussion about what happens after a water facility is built.</p></header>
+    <ol class="guide-steps"><li><h2>Observe · 5 minutes</h2><p>Look at the <a href="../photos/pump/index.html">hand pump in Irawo</a>. List what you can observe and what you would need to find out before judging whether households can rely on it.</p></li>
+    <li><h2>Compare · 10 minutes</h2><p>Read <a href="../documentary/index.html#chapter-3">Amina’s fictional borehole chapter</a> and the <a href="../research/index.html#source-ordinioha">Niger Delta facility inventory</a>. What can each source teach you? Where and when did researchers collect the data?</p></li>
+    <li><h2>Draft a maintenance plan · 10 minutes</h2><p>In groups, decide who reports a breakdown, who can authorize a repair, who pays, and how residents would learn when water is available again. List one piece of local evidence you would gather before recommending a plan.</p></li></ol>
+    <p><a href="../take-action/index.html">Explore advocacy and education resources</a></p></div>"""
