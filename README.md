@@ -1,34 +1,22 @@
 # When the River Is the Only Choice
 
-An interactive photographic documentary about rural water access in Nigeria. First draft by Ifeoluwa Ajibade for Towson University’s HONR 290 Honors Research Seminar.
+A seven-page educational publication by Ifeoluwa Ajibade, developed for Towson University’s HONR 290. The map is part of the Photo Journal. Visible photographs have one placement across the publication. Journal records preserve permanent credit links and point readers to the photograph in context.
 
-## Review locally
+## Review on your computer
 
-Open `public/index.html` after extracting the full project, or serve the site over HTTP from the project root:
+Extract the entire ZIP, then open dist/index.html in a browser. Keep the folders together. The documentary, photographs, research, and map geography are included locally. External reading, advocacy links, and the optional street layer require internet access. The Contact page prepares an email in the visitor’s email app. A text download is available if an email app is unavailable.
 
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory public
-```
+## Editing
 
-Visit http://127.0.0.1:8000. The site uses plain HTML, CSS and JavaScript and requires no install or build. Photos and map images are included. Links to citations, credits and organizations use the internet, and Contact opens the visitor’s email app.
+The publication uses static HTML, CSS and JavaScript. The prepared dist folder can be hosted directly. To regenerate HTML after edits, install Python 3 and Node.js, then run:
 
-## Design and editorial scope
+    python3 build.py
+    python3 verify.py
 
-The original shell established the fictional narrator Amina, five chapters, a credited Bakin Kogi sunrise and a clear separation between story and sources. Its single photograph and planned features made much of the documentary hard to assess. The separate educational publication demonstrated how image provenance, study methods, limits and geographic precision could support the story.
+Edit the main pages in build.py, the five chapters in documentary-source/, cited findings and action resources in evidence.py, and the archive in journal.py. The shared photographic catalog is content/photos.json. The editor’s address is in content/contact.json. The downloadable standalone documentary is the preserved preceding edition. Its embedded assets are independent of edits to the publication.
 
-This rebuild uses the river as a full-bleed opening, then introduces Amina’s daily decisions through a quieter, paper-toned reader. Each short scene has a direct path to the relevant research. Native disclosures let readers compare two fictional water choices, expand study methods, and select among three mapped geographies. The photo journal groups six credited archival photographs, and the action page turns the borehole episode into a campus discussion. About and Contact are available from each footer. Existing page paths and chapter anchors remain available.
+The map’s accessible location records and references are in map-fragment.html. The bundled Leaflet library, geographic outlines, map behavior, and optional online background configuration are in dist/map-assets/. Preserve geographic precision and source links when adding places. The rest of the shared styles, photos and scripts under dist/ are maintained source assets as well as release files. Keep a copy of the whole project.
 
-The scenes are deliberately short. The map covers one published village location, three local government areas and two states. It uses selected outlines from the educational publication’s Natural Earth and geoBoundaries/GRID3 data. Attribution appears beside the map. The existing educational publication remains a separate source project. Broader evidence coverage, the full narrative and further editorial review belong to the later phase.
+## Public hosting after editorial approval
 
-## Edit and review
-
-- Edit pages in `public/`, visual styles in `public/assets/style.css`, and the shared map and chapter behavior in `public/assets/site.js`.
-- Test deep links, keyboard navigation, methods disclosures, both water choices and all three map entries. With JavaScript disabled, chapter links and native disclosures still work and each map entry includes its own labelled image.
-- Review the homepage and interior pages at mobile and desktop widths. Check source URLs and read captions beside their images.
-- Run `node --check public/assets/site.js` before committing JavaScript edits.
-
-## History and Vercel
-
-The uploaded shell is preserved in the local Git history at `backup/first-draft-upload`. The redesign is on `redesign/river-documentary`. The GitHub baseline is tagged `backup/first-draft-before-redesign`. It matches the uploaded site files. The upload also included a local `.gitignore`.
-
-Vercel can serve the checked-in `public/` output using the Other framework preset and the root `vercel.json`. Verify the project’s Git integration and production and preview deployment settings before pushing. The checked-in branch rule disables automatic Vercel deployments for `redesign/river-documentary` during review. Keep the production branch unchanged until approval. The draft includes noindex metadata. After approval and deployment, verify the final URL and links from a signed-out browser.
+Upload the contents of dist/ as a static website on Cloudflare Pages, or use the same directory on another static host. Keep paths and folder names intact to preserve entry links. No database, form-processing account or API key is required for the bundled research map. Before public release, review the contact address, credits, third-party links and tile-provider terms for the expected traffic. Configure a suitable provider or leave the online layer disabled for higher traffic. Check the map on the actual public domain. Rebuild and verify the final output before publishing. Preserve the photo licenses and dataset acknowledgments. The project ZIP does not include private survey files.

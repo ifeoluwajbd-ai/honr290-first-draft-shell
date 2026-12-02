@@ -1,12 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "outputDirectory": "public",
+  "outputDirectory": "dist",
   "buildCommand": "",
   "installCommand": "",
   "git": {
     "deploymentEnabled": {
-      "redesign/river-documentary": false
+      "publication": false
     }
   }
 }
