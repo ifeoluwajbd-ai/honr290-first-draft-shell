@@ -1,0 +1,50 @@
+---
+import '../style.css';
+import photos from '../../content/photos.json';
+interface Props { title: string; description: string; route: string; prefix: string; photo?: keyof typeof photos; }
+const { title, description, route, prefix, photo = 'collection' } = Astro.props;
+const canonical = Astro.site ? new URL(route, Astro.site).href : undefined;
+const image = Astro.site ? new URL('/images/' + photos[photo].file, Astro.site).href : undefined;
+const links = [
+  ['Documentary','documentary/index.html'],['Photo Journal','photo-journal/index.html'],['Research','research/index.html'],
+  ['Map','photo-journal/index.html#map'],['Take Action','take-action/index.html'],
+];
+const verification = canonical && route === '/' ? [
+  ['google-site-verification', process.env.GOOGLE_SITE_VERIFICATION],
+  ['msvalidate.01', process.env.BING_SITE_VERIFICATION],
+] : [];
+const schema = canonical && {
+  '@context':'https://schema.org', '@type':route==='/'?'WebSite':'CollectionPage',
+  name:title, description, url:canonical, inLanguage:'en', author:{'@type':'Person',name:'Ifeoluwa Ajibade'},
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="author" content="Ifeoluwa Ajibade" />
+  <link rel="icon" type="image/png" href={prefix + 'favicon.png'} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  {canonical ? <><link rel="canonical" href={canonical} /><meta property="og:url" content={canonical} /><meta property="og:image" content={image} /><meta property="og:image:alt" content={photos[photo].alt} /><meta name="twitter:card" content="summary_large_image" /></> : <meta name="robots" content="noindex,nofollow" />}
+  {verification.map(([name, value]) => value && <meta name={name} content={value} />)}
+  {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
+  <title>{title}</title>
+  <slot name="head" />
+</head>
+<body>
+<a class="edition-skip" href="#main">Skip to content</a>
+<header class="edition-header">
+  <a class="edition-wordmark" href={prefix+'index.html'}><span aria-hidden="true" class="edition-mark"></span>When the River</a>
+  <nav aria-label="Main navigation">{links.map(([label,href])=><a href={prefix+href} aria-current={route==='/photo-journal/' && label==='Photo Journal'?'page':undefined}>{label}</a>)}</nav>
+</header>
+<main id="main" tabindex="-1"><slot /></main>
+<footer class="edition-footer">
+  <div><a href={prefix+'index.html'}>When the River Is the Only Choice</a><p>An independent publication by Ifeoluwa Ajibade</p></div>
+  <nav aria-label="More about the publication"><a href={prefix+'about/index.html'}>About</a><a href={prefix+'contact/index.html'}>Contact</a><a href={prefix+'offline/index.html'}>Offline edition</a></nav>
+</footer>
+</body>
+</html>

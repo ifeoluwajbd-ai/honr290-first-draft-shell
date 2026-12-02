@@ -84,11 +84,19 @@ STUDIES = [
          citation='Adebayo, Folashade. “Back to life.” UNICEF Nigeria, 28 March 2023.',
          url='https://www.unicef.org/nigeria/stories/back-life',
          links=[chapter(3,'Read The Borehole That Stopped Working'),('../photo-journal/index.html#reported','Explore original photo reporting')]),
+    dict(key='jigawa-flood', area='jigawa', topics='quality sources', location='Nassarawa, Jigawa State', year='2024', authors='UNICEF Nigeria',
+         title='What changes when flooding displaces households?',
+         finding='UNICEF Nigeria reported that flooding displaced people in Nassarawa, Jigawa State. The response included sanitation and hygiene supplies and water purification tablets at the displacement camp.',
+         method='The 27 September 2024 report combines a resident’s account and reporting on the emergency response.',
+         limit='The story describes assistance at one camp. It provides neither water-test results nor an estimate for the state as a whole.',
+         citation='UNICEF Nigeria. “Displaced by Flooding in Jigawa.” 27 September 2024.',
+         url='https://www.unicef.org/nigeria/stories/displaced-flooding-jigawa',
+         links=[map_at('place=jigawa-flood','Open the reporting area'),('../photo-journal/index.html#reported','See photo reporting from the field')]),
 ]
 
 
 def _record(study):
-    source_links = [a(study['url'], 'Read the original ' + ('reporting' if study['key'] in {'olagunju','adebayo'} else 'article'))]
+    source_links = [a(study['url'], 'Read the original ' + ('reporting' if study['key'] in {'olagunju','adebayo','jigawa-flood'} else 'article'))]
     if 'doi' in study:
         source_links.append(a('https://doi.org/'+study['doi'], 'DOI '+study['doi']))
         if study['key'] in {'wada','isukuru'}:
@@ -120,7 +128,7 @@ def research():
     <div><dt>Who can act when it fails?</dt><dd>Isukuru and colleagues recommend cooperation among government, residents, researchers, and civil society. Read the review alongside the facility inventory to ask who has the authority, funding, and technical capacity to respond. <a href="#source-isukuru">Read the research review</a></dd></div></dl>
     <p class="brief-scope">The studies cover different places, samples, and periods. The facility inventory describes surveyed sites at the time of assessment.</p>
     </section>
-    <form class="re-filters" hidden aria-label="Filter evidence"><label>Place<select name="area"><option value="">All places</option><option value="gombe">Tinda, Gombe</option><option value="kogi">Eastern Kogi</option><option value="edo">Edo North</option><option value="delta">Riverine Niger Delta</option><option value="adamawa">Nabuken, Adamawa</option><option value="yobe">Shanga, Yobe</option><option value="national">Nigeria-wide reviews</option></select></label>
+    <form class="re-filters" hidden aria-label="Filter evidence"><label>Place<select name="area"><option value="">All places</option><option value="gombe">Tinda, Gombe</option><option value="kogi">Eastern Kogi</option><option value="edo">Edo North</option><option value="delta">Riverine Niger Delta</option><option value="adamawa">Nabuken, Adamawa</option><option value="yobe">Shanga, Yobe</option><option value="jigawa">Nassarawa, Jigawa</option><option value="national">Nigeria-wide reviews</option></select></label>
     <label>Issue<select name="topic"><option value="">All issues</option><option value="sources">Household access and source choice</option><option value="quality">Water quality</option><option value="facilities">Facility reliability</option><option value="planning">Planning and participation</option></select></label><button type="reset">Clear filters</button><output aria-live="polite">{len(STUDIES)} sources</output></form>
     <p class="re-empty" hidden>No sources match this combination. Choose another place or issue, or clear the filters.</p>{records}
     </div><script defer src="../evidence-assets/filter.js"></script>'''

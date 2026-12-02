@@ -110,3 +110,11 @@
 .jr-hero-index { grid-template-columns: 1fr; }
 .jr-hero-index .jr-hero-copy > p { max-width: 48ch; }
 .jr-scene-link { margin: 0 0 1rem; }
+
+.jr-filter input[type="search"] {
+  width: 100%;
+  min-height: 44px;
+  padding: .5rem .65rem;
+  border: 1px solid #8da08f;
+  background: #fffaf0;
+}

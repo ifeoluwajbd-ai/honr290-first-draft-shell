@@ -1,12 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "outputDirectory": "dist",
-  "buildCommand": "",
-  "installCommand": "",
+  "framework": "astro",
+  "outputDirectory": "prototype",
+  "buildCommand": "npm run build",
+  "installCommand": "npm ci",
   "git": {
     "deploymentEnabled": {
-      "publication": false
+      "publication": false,
+      "publication-astro": false
     }
   },
   "redirects": [

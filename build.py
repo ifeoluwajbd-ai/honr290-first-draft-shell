@@ -3,13 +3,14 @@ import argparse
 import json
 from html import escape as e
 from pathlib import Path
+import os
 import re
 from documentary import build_documentary
 from journal import build as build_journal
 from evidence import research, action, classroom
 
 ROOT = Path(__file__).resolve().parent
-DIST = ROOT / 'dist'
+DIST = Path(os.environ.get('RIVER_OUTPUT_DIR', ROOT / 'dist')).resolve()
 PHOTOS = json.loads((ROOT / 'content/photos.json').read_text())
 EMAIL = json.loads((ROOT / 'content/contact.json').read_text())['email']
 TITLE = 'When the River Is the Only Choice'
@@ -38,19 +39,45 @@ def page(path, active, title, desc, body, styles=(), scripts=(), image='orle'):
     css = ''.join(f'<link rel="stylesheet" href="{prefix}{s}">' for s in styles)
     js = ''.join(f'<script defer src="{prefix}{s}"></script>' for s in scripts)
     route = '/' + path.removesuffix('index.html')
-    sharing = metadata(route, image)
-    document = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173a30"><title>{e(title)}</title><meta name="author" content="Ifeoluwa Ajibade"><meta name="description" content="{e(desc,quote=True)}"><meta property="og:title" content="{e(title,quote=True)}"><meta property="og:type" content="website"><meta property="og:description" content="{e(desc,quote=True)}">{sharing}<link rel="stylesheet" href="{prefix}assets/site.css">{css}<script defer src="{prefix}assets/site.js"></script>{js}</head><body>{nav(prefix,active)}<main id="main" tabindex="-1">{body}</main>{footer(prefix)}</body></html>'''
+    sharing = metadata(route, image, title, desc)
+    document = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173a30"><title>{e(title)}</title><meta name="author" content="Ifeoluwa Ajibade"><meta name="description" content="{e(desc,quote=True)}"><meta property="og:title" content="{e(title,quote=True)}"><meta property="og:type" content="website"><meta property="og:description" content="{e(desc,quote=True)}">{sharing}<link rel="icon" href="{prefix}favicon.png" type="image/png"><link rel="stylesheet" href="{prefix}assets/site.css">{css}<script defer src="{prefix}assets/site.js"></script>{js}</head><body>{nav(prefix,active)}<main id="main" tabindex="-1">{body}</main>{footer(prefix)}</body></html>'''
     write(path,document)
 
-def metadata(path, image):
+def metadata(path, image, title=None, desc=None):
     if REVIEW:
         return '<meta name="robots" content="noindex,nofollow">'
     url = e(ORIGIN + path, quote=True)
     asset = e(ORIGIN + '/images/' + image + '.webp', quote=True)
     alt = e(PHOTOS[image]['alt'], quote=True)
+    schema = ''
+    if title and path.startswith('/photos/'):
+        photo = PHOTOS[image]
+        graph = [
+            {'@type': 'Photograph', 'name': photo['title'], 'caption': photo['context'],
+             'creator': {'@type': 'Person', 'name': photo['author']},
+             'contentUrl': ORIGIN + '/images/' + photo['file'], 'license': photo['licenseUrl'],
+             'url': ORIGIN + path, 'isBasedOn': photo['source']},
+            {'@type': 'BreadcrumbList', 'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': ORIGIN+'/'},
+                {'@type': 'ListItem', 'position': 2, 'name': 'Photo Journal', 'item': ORIGIN+'/photo-journal/'},
+                {'@type': 'ListItem', 'position': 3, 'name': photo['title'], 'item': ORIGIN+path},
+            ]},
+        ]
+        schema = json.dumps({'@context': 'https://schema.org', '@graph': graph})
+    elif title and path == '/documentary/':
+        schema = json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': title,
+                             'description': desc, 'url': ORIGIN+path, 'image': ORIGIN+'/images/'+PHOTOS[image]['file'],
+                             'author': {'@type': 'Person', 'name': 'Ifeoluwa Ajibade'}})
+    verification = ''.join(
+        f'<meta name="{name}" content="{e(value, quote=True)}">'
+        for name, variable in [('google-site-verification', 'GOOGLE_SITE_VERIFICATION'),
+                               ('msvalidate.01', 'BING_SITE_VERIFICATION')]
+        if (value := os.environ.get(variable))
+    ) if path == '/' else ''
+    structured = '<script type="application/ld+json">' + schema.replace('<', '\\u003c') + '</script>' if schema else ''
     return (f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}">'
             f'<meta property="og:image" content="{asset}"><meta property="og:image:alt" content="{alt}">'
-            '<meta name="twitter:card" content="summary_large_image">')
+            '<meta name="twitter:card" content="summary_large_image">' + structured + verification)
 
 
 def write(path,document):
@@ -92,7 +119,7 @@ def main():
     page('index.html','',TITLE,'A photographic documentary, research archive and interactive map exploring water access in rural Nigerian communities.',home())
     page('about/index.html','about','About the Project · '+TITLE,'The author, methods, photo ethics and privacy practices behind the research documentary.',about())
     page('contact/index.html','contact','Contact · '+TITLE,'Write to Ifeoluwa Ajibade with corrections, research questions and photo rights inquiries.',contact(),scripts=['assets/contact.js'])
-    documentary = build_documentary(nav('../','documentary'),footer('../'),metadata('/documentary/', 'river'))
+    documentary = build_documentary(nav('../','documentary'),footer('../'),metadata('/documentary/', 'river', 'The Documentary · '+TITLE, 'Five chapters on water access in rural Nigeria.'))
     write('documentary/index.html',documentary)
     page('research/index.html','research','Research & Evidence · '+TITLE,'Explore published findings on household water access, water quality and infrastructure in rural Nigeria.',research(),styles=['evidence-assets/sections.css'])
     page('take-action/index.html','take-action','Beyond Awareness · '+TITLE,'Explore WaterAid advocacy, fundraising and student-led conversations at Towson.',action(),styles=['evidence-assets/sections.css'])
@@ -102,6 +129,9 @@ def main():
         'tinda1': '../../research/index.html#photo-tinda1',
         'commission': '../../take-action/index.html#photo-commission',
     }
+    if os.environ.get('RIVER_ASTRO'):
+        placements.pop('orle')
+        placements.pop('agbere')
     placements.update({
         key: f'../../documentary/index.html#photo-{key}'
         for key in re.findall(r'id="photo-([A-Za-z0-9]+)"',documentary)

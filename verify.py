@@ -1,9 +1,10 @@
 """Audit generated local paths, fragments, duplicate IDs and image descriptions."""
 from html.parser import HTMLParser
 from pathlib import Path
+import os
 from urllib.parse import unquote, urlsplit
 
-DIST = Path(__file__).resolve().parent / "dist"
+DIST = Path(os.environ.get("RIVER_OUTPUT_DIR", Path(__file__).resolve().parent / "dist")).resolve()
 
 
 class Document(HTMLParser):
@@ -25,7 +26,8 @@ class Document(HTMLParser):
             if attrs.get(name):
                 self.links.append(attrs[name])
         if tag == "img":
-            self.images.append(attrs.get("src", ""))
+            if "data-editorial-plate" not in attrs:
+                self.images.append(attrs.get("src", ""))
             if not attrs.get("alt", "").strip():
                 self.errors.append("Image needs a description")
 

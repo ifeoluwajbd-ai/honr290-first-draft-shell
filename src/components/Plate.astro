@@ -1,0 +1,10 @@
+---
+import photos from '../../content/photos.json';
+interface Props { image: keyof typeof photos; prefix: string; note?: string; eager?: boolean; }
+const { image, prefix, note, eager } = Astro.props;
+const photo = photos[image];
+---
+<figure class="edition-plate">
+  <img src={prefix+'images/'+photo.file} alt={photo.alt} width={photo.width} height={photo.height} loading={eager?'eager':'lazy'} fetchpriority={eager?'high':undefined} decoding="async" data-editorial-plate/>
+  <figcaption>{note && <span>{note}</span>} <a href={prefix+'photos/'+image+'/index.html'}>{photo.author}</a> <span>· <a href={photo.licenseUrl}>{photo.license}</a></span></figcaption>
+</figure>

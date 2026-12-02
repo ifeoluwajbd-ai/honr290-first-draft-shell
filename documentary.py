@@ -49,7 +49,7 @@ def build_documentary(nav, foot, metadata):
 <meta property="og:type" content="article"><meta property="og:title" content="When the River Is the Only Choice">
 <meta property="og:description" content="A photographic documentary on rural Nigerian water access by Ifeoluwa Ajibade.">
 {metadata}
-<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../documentary-assets/documentary.css">
+<link rel="icon" href="../favicon.png" type="image/png"><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../documentary-assets/documentary.css">
 <script defer src="../assets/site.js"></script><script defer src="../documentary-assets/reader.js"></script>
 </head><body>
 {nav}

@@ -9,7 +9,7 @@
   const status = get('#river-map-status');
   const records = Array.from(section.querySelectorAll('[data-place]'), el => ({
     id:el.dataset.place, el, region:el.dataset.region, issues:el.dataset.issues.split(' '),
-    area:el.dataset.area, position:el.dataset.position?.split(',').map(Number),
+    area:el.dataset.area, kind:el.dataset.kind, position:el.dataset.position?.split(',').map(Number),
     title:el.querySelector('.river-place-name').textContent
   }));
   const find = id => records.find(r => r.id === id);
@@ -18,7 +18,7 @@
   const geo = window.RiverAtlas;
   let map, recordsLayer, geographyLayer, labelLayer, layerFor = new Map(), matched = records;
   let selected = null, tileLayer = null, lastOpener = null, popup = null, tileGeneration = 0;
-  const shapes = geo && new Map(geo.areas.features.map(f => [f.properties.name, f]));
+  const shapes = geo && new Map([...geo.states.features, ...geo.areas.features].map(f => [f.properties.name, f]));
   const nigeria = [[4.12,2.63],[13.94,14.69]];
   const availability = new URLSearchParams(location.search);
   if (Array.from(region.options).some(o=>o.value===availability.get('region'))) region.value=availability.get('region');
@@ -148,7 +148,7 @@
         marker.on('click',()=>select(r,false,null,marker.getElement()));
         marker.addTo(recordsLayer);layerFor.set(r.id,marker);
       }else{
-        const report=r.id==='nabuken';
+        const report=r.kind==='report';
         const polygon=L.geoJSON(shapes.get(r.area),{
           style:{color:report?'#67597b':'#8b4e2c',weight:2.15,fillColor:report?'#9487aa':'#c48952',fillOpacity:.36,dashArray:report?'5 4':null},
           onEachFeature:(_,layer)=>bindArea(layer,r)

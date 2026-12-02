@@ -19,6 +19,8 @@ Eastern Kogi areas: Aikowe and Mazancová (2021), §2.1. https://doi.org/10.3390
 Niger Delta states: Ordinioha (2011), pp. 13–18. https://pmc.ncbi.nlm.nih.gov/articles/PMC3180744/
 Reporting area: Nabuken, located by UNICEF Nigeria in Ganye LGA. https://www.unicef.org/nigeria/stories/enduring-until-nightfall
 
+Reporting area: Nassarawa, shown at Jigawa State scale from the 27 September 2024 UNICEF Nigeria report. https://www.unicef.org/nigeria/stories/displaced-flooding-jigawa
+
 Street tiles are opt-in. The default online background is the standard OpenStreetMap raster layer, served only for ordinary interactive views by the visitor's browser; no bulk downloads or offline tile archiving. Use standard HTTP caching and permit the browser's origin referrer. © OpenStreetMap contributors.
 https://www.openstreetmap.org/copyright
 https://operations.osmfoundation.org/policies/tiles/

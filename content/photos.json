@@ -443,5 +443,19 @@
     "context": "The photographer locates this solar borehole in Kagarawal, Shamaki Ward, Gombe LGA. It illustrates one way of powering a borehole in Gombe State. The Tinda field study took place elsewhere in the state.",
     "date": "2023-12-13",
     "changes": "Resized and converted to WebP. May be display-cropped in the collection."
+  },
+  "igbo_borehole": {
+    "file": "igbo_borehole.webp",
+    "width": 900,
+    "height": 1200,
+    "title": "An Igbo Woman Fetching Water 01",
+    "author": "Iwuala Lucy",
+    "date": "2022-03-31",
+    "source": "https://commons.wikimedia.org/wiki/File:An_Igbo_Woman_Fetching_Water_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A woman steadies a water container on the back of a bicycle.",
+    "context": "The original record identifies a borehole and describes a bicycle used to carry the water. The exact locality is unspecified.",
+    "changes": "Resized and converted to WebP. The gallery may crop the image for display."
   }
 }

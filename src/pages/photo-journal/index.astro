@@ -1,0 +1,34 @@
+---
+import { readFileSync } from 'node:fs';
+import Edition from '../../layouts/Edition.astro';
+import Plate from '../../components/Plate.astro';
+const archive = readFileSync('.prototype-input/archive.html', 'utf-8');
+---
+<Edition title="Photo Journal | When the River Is the Only Choice" description="A photographic essay and searchable archive about water sources, collection and infrastructure in Nigeria." route="/photo-journal/" prefix="../" photo="tinda0">
+<Fragment slot="head">
+  <link rel="stylesheet" href="../assets/site.css" />
+  <link rel="stylesheet" href="../journal-assets/journal.css" />
+  <script src="../journal-assets/journal.js" defer is:inline></script>
+</Fragment>
+<header class="edition-journal-intro edition-wrap">
+  <p class="edition-label">Photo Journal</p><h1>Getting water.<br/>Keeping it flowing.</h1>
+  <p class="edition-lede">A sequence of photographs about where water comes from, who carries it, and what remains when a pump stops working.</p>
+  <nav aria-label="Photo Journal contents"><a href="#essay">Read the photo essay</a><a href="#photographs">Search the archive</a><a href="#map">Explore the map</a></nav>
+</header>
+<section class="edition-essay" id="essay" aria-label="Photo essay">
+  <article class="edition-essay-wide edition-wrap">
+    <div><p class="edition-label">Tinda Village, Gombe State</p><h2>The source on the bank</h2><p>Wada and colleagues photographed the main source during their case study in Tinda. They identified a dam and documented use of a river and an unprotected well. The photographs show what researchers saw, and the paper records what testing found.</p><a href="../research/index.html#source-wada">Read the field study</a></div>
+    <Plate image="tinda0" prefix="../" note="Plate 1A, the main source documented in Tinda." />
+  </article>
+  <article class="edition-essay-pair edition-wrap">
+    <div><p class="edition-label">Collection and transport</p><h2>From a source to a household</h2><p>Both photographs show part of the work of getting water. The eastern Kogi study separately measured the time and distance households reported. These photographs have their own locations and provide no measurement of either journey.</p><a href="../research/index.html#source-aikowe">Read the eastern Kogi study</a></div>
+    <Plate image="atakmawai" prefix="../" note="At a borehole in Atakmawai village, Kaduna State." />
+    <Plate image="igbo_borehole" prefix="../" note="A bicycle used to transport collected water. Exact locality unreported." />
+  </article>
+  <article class="edition-essay-wide edition-essay-reverse edition-wrap">
+    <div><p class="edition-label">Facility reliability</p><h2>When the pump stops</h2><p>The photographer identified the borehole here as nonfunctional. In a separate study in the Niger Delta, Ordinioha inventoried which facilities still worked. In Shanga, Yobe State, UNICEF documented the practical problem that comes next: how a community funds a repair.</p><a href="../research/index.html#source-adebayo">Read about the Shanga repair</a></div>
+    <Plate image="broken" prefix="../" note="A borehole described as nonfunctional by its photographer." />
+  </article>
+</section>
+<Fragment set:html={archive} />
+</Edition>

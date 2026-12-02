@@ -1,0 +1,37 @@
+---
+import Edition from '../layouts/Edition.astro';
+import Plate from '../components/Plate.astro';
+const chapters = [
+  ['The Empty Bucket','What can Amina reach before the day begins?'],
+  ['The Cost of a Choice','A source takes time to reach or money to use.'],
+  ['The Borehole That Stopped Working','A repair changes the morning until the pump stops again.'],
+  ['Who Gets a Say?','Residents ask who chooses the site and who answers for repairs.'],
+  ['Beyond the First Drop','A water system needs people and funding to keep it going.'],
+];
+---
+<Edition title="When the River Is the Only Choice | Rural Nigerian water access" description="An independent photographic documentary about the work of finding and keeping safe water in rural Nigeria." route="/" prefix="./">
+<section class="edition-opening">
+  <div class="edition-opening-copy">
+    <p class="edition-label">A photographic documentary from Nigeria</p>
+    <h1>When the River Is the <em>Only Choice</em></h1>
+    <p class="edition-lede">What can a household do when the nearest source may be unsafe and the alternatives are too far away, too expensive, or out of order?</p>
+    <a class="edition-button" href="./documentary/index.html#chapter-1">Start Amina’s story</a>
+  </div>
+  <Plate image="collection" prefix="./" eager note="At a water collection point in northern Nigeria." />
+</section>
+<section class="edition-thesis edition-wrap">
+  <div><p class="edition-label">The question behind the story</p><h2>What makes water a real option?</h2></div>
+  <div><p>Researchers in Tinda documented packaged borehole water that many residents could rarely afford. In selected Niger Delta communities, only 89 of 374 facilities inventoried were working when researchers checked. The studies capture different places and periods. Together, they ask what it takes for a source to become usable day after day.</p><a href="./research/index.html#access">Follow the evidence</a></div>
+</section>
+<section class="edition-chapters edition-wrap" aria-labelledby="chapters-title">
+  <div><p class="edition-label">The documentary</p><h2 id="chapters-title">Five chapters with Amina</h2><p>Amina and her village, Àlàáfíà, are fictional. Published research and documented places inform the story.</p></div>
+  <ol>{chapters.map(([title,desc],i)=><li><a href={'./documentary/index.html#chapter-'+(i+1)}><strong>{title}</strong><span>{desc}</span></a></li>)}</ol>
+</section>
+<section class="edition-paths" aria-label="Explore the publication">
+  <div class="edition-wrap">
+    <a href="./photo-journal/index.html"><strong>The Photo Journal</strong><span>See the sources, the journeys, and the infrastructure people depend on.</span></a>
+    <a href="./photo-journal/index.html#map"><strong>Explore the map</strong><span>Compare documented locations and the limits of what each pin represents.</span></a>
+    <a href="./classroom/index.html"><strong>Bring it to a class</strong><span>Discuss who can keep a shared water point working after installation.</span></a>
+  </div>
+</section>
+</Edition>
