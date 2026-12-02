@@ -125,9 +125,9 @@ def image(photo, prefix, eager=False):
             f'alt="{attr(photo["alt"])}" {attrs} decoding="async">')
 
 
-def card(key, record, photo, featured):
-    plate = '' if featured else f'<div class="jr-card-image">{image(photo, "../")}</div>'
-    return f'''<li id="photo-{attr(key)}" class="jr-card{' jr-card-featured' if featured else ''}" data-place="{attr(record.group)}" data-subject="{attr(record.subject)}" data-relation="{attr(record.relation)}">
+def card(key, record, photo):
+    plate = f'<div class="jr-card-image">{image(photo, "../")}</div>'
+    return f'''<li id="photo-{attr(key)}" class="jr-card" data-place="{attr(record.group)}" data-subject="{attr(record.subject)}" data-relation="{attr(record.relation)}">
       <a class="jr-card-open" href="../photos/{attr(key)}/index.html">
         {plate}<div class="jr-card-copy">
           <p class="jr-place">{escape(record.place)}</p>
@@ -151,7 +151,8 @@ def entry(record, photo, placement):
         contextual_map = (f' <a href="../../photo-journal/index.html?{record.map_query}#map">'
                           + ('Locate Tinda on the map' if record.relation == SITE else 'View the related study area on the map') + '</a>')
     source_link = f'<a href="{attr(photo["source"])}">{original_label}</a>'
-    photo_label = "See the photograph in the publication" if placement.startswith("../../") else original_label
+    scene_link = (f'\n      <p class="jr-scene-link"><a href="{attr(placement)}">See the photograph in context</a></p>'
+                  if placement else '')
     date = f'<div><dt>Date</dt><dd>{escape(photo["date"])}</dd></div>' if photo.get('date') else ''
     subject = escape(record.subject)
     return f'''<article class="jr-entry">
@@ -161,10 +162,10 @@ def entry(record, photo, placement):
         <h1>{escape(record.title)}</h1>
         <p class="jr-byline">{escape(photo['author'])} <span aria-hidden="true">·</span> {subject}</p>
       </header>
-      <div class="jr-entry-caption">
-        <p>{escape(body_caption)}</p>
-        <p><a href="{attr(placement)}">{photo_label}</a></p>
-      </div>
+      <figure class="jr-entry-figure">
+        <div class="jr-plate">{image(photo, "../../", eager=True)}</div>
+        <figcaption>{escape(body_caption)} <span class="jr-credit">{escape(photo['author'])} / {make_links(photo)}</span></figcaption>
+      </figure>{scene_link}
       <div class="jr-entry-bottom">
         <section aria-labelledby="jr-research">
           <p class="jr-label">{escape(record.relation)}</p>
@@ -189,9 +190,6 @@ def entry(record, photo, placement):
 
 
 def build(photos, placements):
-    hero_key = 'tinda0'
-    hero = photos[hero_key]
-    placements = {**placements, hero_key: '../../photo-journal/index.html#journal-cover'}
     # Keep previously shared records available while curating the gallery.
     archive_only = {'borno', 'meetingActual', 'transport'}
     keys = [key for key in RECORDS if key not in archive_only]
@@ -205,24 +203,20 @@ def build(photos, placements):
     ]
     sections = []
     for slug, title, description, collection_keys in collections:
-        cards = ''.join(card(key, RECORDS[key], photos[key], key in placements)
+        cards = ''.join(card(key, RECORDS[key], photos[key])
                         for key in collection_keys if key in keys)
         sections.append(f'<section class="jr-collection" id="{slug}"><header><h3>{escape(title)}</h3><p>{escape(description)}</p></header><ul class="jr-grid">{cards}</ul></section>')
     records = [RECORDS[key] for key in keys]
-    archive = f'''<header class="jr-hero">
+    archive = f'''<header class="jr-hero jr-hero-index" id="journal-cover">
       <div class="jr-hero-copy">
         <h1>Photo Journal</h1>
         <p>See where water is collected, carried and shared. Each photograph has a place, a source and a connection to the research.</p>
         <nav class="jr-jumps" aria-label="Photo Journal sections"><a href="#photographs">Browse photographs</a><a href="#map">Explore the map</a></nav>
       </div>
-      <figure class="jr-hero-figure" id="journal-cover">
-        {image(hero, '../', eager=True)}
-        <figcaption><a href="../photos/tinda0/index.html">Main water source, Tinda Village · Plate 1A</a><span>{escape(hero['author'])} / {make_links(hero)}</span></figcaption>
-      </figure>
     </header>
     <section class="jr-archive" id="photographs" aria-labelledby="jr-archive-title">
       <div class="jr-archive-intro"><h2 id="jr-archive-title">The photographs</h2>
-      <p>Browse documented water sources, transport and infrastructure. Each record includes a caption, the creator’s credit and a link to the photograph in the publication.</p></div>
+      <p>Browse documented water sources, transport and infrastructure. Open any photograph to see the full frame, its source, and the research it helps explain.</p></div>
       <form class="jr-controls" id="jr-filters" hidden>
         {select('Place', 'place', [r.group for r in records], 'All places')}
         {select('Subject', 'subject', [r.subject for r in records], 'All subjects')}
@@ -249,7 +243,6 @@ def build(photos, placements):
       </dl>
     </section>'''
     return archive, {
-        key: entry(record, photos[key], placements.get(key, photos[key]['source'] if key in archive_only
-                                                        else f'../../photo-journal/index.html#photo-{key}'))
+        key: entry(record, photos[key], placements.get(key))
         for key, record in RECORDS.items()
     }

@@ -79,9 +79,6 @@
   .jr-grid{grid-template-columns:1fr;gap:1.5rem}
 }
 
-.jr-card-featured { border-top: 1px solid var(--jr-line); }
-.jr-entry-caption { margin: 0 0 1.75rem; max-width: 48ch; color: var(--jr-muted); }
-.jr-entry-caption p { margin: 0 0 .65rem; }
 
 .jr-collection-jumps { display: flex; flex-wrap: wrap; gap: .65rem 1.75rem; padding-block: .85rem; }
 .jr-collection {
@@ -109,3 +106,7 @@
 @media (max-width: 580px) { .photo-places dl > div { grid-template-columns: 1fr; gap: .3rem; } }
 
 .jr-hero-figure > img { object-position: 50% 47%; }
+
+.jr-hero-index { grid-template-columns: 1fr; }
+.jr-hero-index .jr-hero-copy > p { max-width: 48ch; }
+.jr-scene-link { margin: 0 0 1rem; }

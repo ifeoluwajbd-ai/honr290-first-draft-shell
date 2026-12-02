@@ -40,17 +40,26 @@ def audit():
         docs[path] = doc
     checks = 0
     errors = []
-    photo_locations = {}
+    all_photos = set()
     for path, doc in docs.items():
         errors.extend(f"{path.name}: {error}" for error in doc.errors)
+        page_photos = set()
         for image in doc.images:
             asset = (path.parent / image).resolve()
             if asset.parent != DIST / "images":
                 continue
             key = asset.stem.removeprefix("thumb-")
-            if key in photo_locations:
-                errors.append(f"Repeated photograph {key}: {photo_locations[key]} and {path.relative_to(DIST)}")
-            photo_locations[key] = path.relative_to(DIST)
+            if key in page_photos:
+                errors.append(f"Repeated photograph {key} on {path.relative_to(DIST)}")
+            page_photos.add(key)
+        all_photos.update(page_photos)
+        route = path.relative_to(DIST)
+        if route.parts[0] == "photos" and page_photos != {route.parent.name}:
+            errors.append(f"{route}: expected the matching photograph")
+        if route.as_posix() == "photo-journal/index.html":
+            expected = {item.removeprefix("photo-") for item in doc.ids if item.startswith("photo-")}
+            if page_photos != expected:
+                errors.append(f"{route}: collection items and displayed photographs differ")
         for link in doc.links:
             url = urlsplit(link)
             if url.scheme or url.netloc:
@@ -63,7 +72,7 @@ def audit():
                 errors.append(f"{path.relative_to(DIST)} -> {link}")
     if errors:
         raise SystemExit("\n".join(errors))
-    print(f"Verified {checks} local references across {len(docs)} pages and {len(photo_locations)} unique photographs.")
+    print(f"Verified {checks} local references across {len(docs)} pages and {len(all_photos)} unique photographs.")
 
 
 if __name__ == "__main__":

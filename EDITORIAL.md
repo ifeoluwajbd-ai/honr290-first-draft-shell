@@ -8,7 +8,7 @@ Historical site-specific observations, research reviews and reported experiences
 
 ## Photography
 
-The journal groups records around sources, the work of collection and infrastructure. Each displayed image has one placement. A photo’s permanent record gives the source, reuse terms, adjustments, and its research connection. A geographic association stays at the most precise level supported by the source. Photographs of water or of installed equipment do not establish safety or reliability.
+The journal groups records around sources, the work of collection and infrastructure. Each collection item shows a photograph. Its permanent record shows the full frame alongside the source, reuse terms, adjustments, and research connection. A photograph may also appear in its documentary or research context. A geographic association stays at the most precise level supported by the source. Photographs of water or of installed equipment do not establish safety or reliability.
 
 The edition reuses documented, credited photographs from the reference archive and adds three original Commons records:
 
