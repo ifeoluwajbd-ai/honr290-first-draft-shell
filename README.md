@@ -1,46 +1,43 @@
 # When the River Is the Only Choice
 
-An independent photographic documentary by Ifeoluwa Ajibade about water access in rural Nigeria. The original Vercel project serves the current publication from `main`. The previous draft is preserved in Git under `backup/draft-before-site-consolidation`.
+Independent photographic documentary by Ifeoluwa Ajibade on water access in rural Nigeria. This branch is the private Astro prototype. The live Vercel site continues to serve the preceding publication.
 
-## Read online or review locally
+## Build and review
 
-Live edition: https://honr290-first-draft-shell.vercel.app/
-
-Download the ZIP for the `main` branch, extract the whole folder, and open `dist/index.html` in a browser. The documentary, photographs, local map, and research are included. Internet access is needed for original sources and the optional street layer.
-
-To serve the checked-in build locally:
+Requires Node 24 and Python 3.9 or newer.
 
 ```sh
-python3 -m http.server 3000 --bind 127.0.0.1 --directory dist
+npm ci
+npm run build
+npm run preview
 ```
 
-## Edit and verify
+The build audits local links and produces `prototype/`. Open `prototype/index.html` directly for an offline reading check. A zipped reading edition is generated at `prototype/downloads/publication-offline.zip`.
 
-Use Python 3.9 or newer and Node.js to regenerate the site, then review the affected pages:
+## Versions in this repository
 
-```sh
-python3 build.py
-python3 verify.py
-```
+| Ref | Contents |
+| --- | --- |
+| `first-draft` | Original shell from commit `b0674b9`, also tagged `backup/first-draft-before-redesign`. The pages contain draft noindex metadata. |
+| `redesign/river-documentary` | Redesigned academic draft from the first pull request. |
+| `backup/draft-before-site-consolidation` | The deployed academic redesign immediately before consolidation, commit `fae3cde`. |
+| `publication` | Earlier separate public edition before the photo-record fix. |
+| `main`, `backup/publication-before-astro` | The live static publication immediately before this experiment, commit `f7bd7e5`. |
+| `publication-astro` | Experimental homepage, Photo Journal and offline edition, with the rest of the publication carried forward. |
 
-- Home, About, Contact, and common page metadata live in `build.py`.
-- The five chapters and fictional comparisons live in `documentary-source/`.
-- Study summaries, original citations, advocacy resources, and the discussion guide live in `evidence.py`.
-- Photo sources, credit, license, verified dates and captions are in `content/photos.json` and `journal.py`. Keep photographs in `dist/images/` and give each journal item an image and an individual credit page.
-- Map records live in `map-fragment.html`. Offline boundaries, attribution, and Leaflet live in `dist/map-assets/`. Preserve the distinction between a named locality, an approximate study area, and a published coordinate.
-- The bundled styles and scripts under `dist/` are maintained source assets. HTML in `dist/` is generated.
+## Maintain the publication
 
-Read [EDITORIAL.md](EDITORIAL.md) for the editorial changes and evidence policy.
+- Reusable Astro layout and navigation live in `src/layouts/Edition.astro`. The homepage, Photo Journal and Offline edition live in `src/pages/`.
+- Edit narrative chapters and decision comparisons in `documentary-source/`. Update research, action and classroom text in `evidence.py`.
+- Keep original filenames, credits, licenses, dates, modifications and alternative text in `content/photos.json`; keep journal contexts and editorial sequences in `journal.py` and the Astro journal page. See [PHOTO-REGISTER.md](PHOTO-REGISTER.md).
+- Update location records in `map-fragment.html` and preserve source precision. The Leaflet library and geographic data live in `dist/map-assets/`.
+- `scripts/stage.py` rebuilds established pages into a disposable static input. `dist/` contains maintained photos and scripts. Astro writes `prototype/`; do not hand-edit generated HTML.
+- Run the build and inspect the affected routes. Preservation and editorial decisions are recorded in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## Deploy updates
+## Separate Vercel launch after approval
 
-Build with the live site's origin and verify the generated files before pushing to `main`.
-
-```sh
-python3 build.py --public-origin https://honr290-first-draft-shell.vercel.app
-python3 verify.py
-```
-
-The existing Vercel project serves `dist` with a static configuration. The redirects in `vercel.json` keep older draft page links working.
-
-After publication, open the Photo Journal on the live site and verify that a collection entry opens its full photograph and credit. Older links such as `/journal.html` should redirect to their corresponding publication pages.
+1. In the Vercel account, create a separate project using this same private GitHub repository. Choose `publication-astro` as the production branch, **Astro**, Node 24, `npm ci`, `npm run build`, and `prototype` as the output directory. An authenticated availability check is needed to claim a subdomain. The preferred names checked returned `DEPLOYMENT_NOT_FOUND`; this indicates no reachable deployment and does not prove assignability.
+2. Set `PUBLICATION_ORIGIN` to the exact assigned HTTPS origin, without a trailing slash. The release build generates canonical URLs, Open Graph previews, structured data, sitemap and indexable robots rules. Without that variable, the prototype uses noindex and blocks crawlers.
+3. After approval, enable deployment for the publication branch in `vercel.json` and verify the finished site in a signed-out browser. If a Vercel project sees multiple branches from this repository, scope its production branch carefully. Restore the academic Vercel project by setting its production branch to the independently deployable `first-draft` and deploying that branch. Do not move or reset `main` to restore the draft. Preserve the first draft's existing noindex directives.
+4. In Google Search Console, add a **URL prefix** property for the exact public origin and choose **HTML tag** verification. Put the tag's content value in `GOOGLE_SITE_VERIFICATION` in the publication project and redeploy. Verify ownership, submit `sitemap.xml` under **Sitemaps**, then use **URL Inspection → Request indexing** for the homepage and journal. Do not submit the draft's sitemap.
+5. In Bing Webmaster Tools, add the exact public URL and import the verified Search Console property, or use the HTML meta-tag option. Put the token in `BING_SITE_VERIFICATION`, redeploy, verify, then submit the sitemap. Indexing is decided by each search engine.
