@@ -42,3 +42,5 @@ python3 verify.py
 ```
 
 The existing Vercel project serves `dist` with a static configuration. The redirects in `vercel.json` keep older draft page links working.
+
+After publication, open the Photo Journal on the live site and verify that a collection entry opens its full photograph and credit. Older links such as `/journal.html` should redirect to their corresponding publication pages.
