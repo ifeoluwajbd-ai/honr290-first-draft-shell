@@ -6,7 +6,8 @@
   "installCommand": "",
   "git": {
     "deploymentEnabled": {
-      "publication": false
+      "publication": false,
+      "restore-instructor-edition": false
     }
   },
   "redirects": [
@@ -39,6 +40,17 @@
       "source": "/contact.html",
       "destination": "/contact/",
       "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
     }
   ]
 }

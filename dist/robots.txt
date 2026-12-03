@@ -1,3 +1,2 @@
 User-agent: *
 Allow: /
-Sitemap: https://honr290-first-draft-shell.vercel.app/sitemap.xml
