@@ -1,44 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "outputDirectory": "dist",
+  "outputDirectory": "public",
   "buildCommand": "",
-  "installCommand": "",
-  "git": {
-    "deploymentEnabled": {
-      "publication": false
-    }
-  },
-  "redirects": [
-    {
-      "source": "/documentary.html",
-      "destination": "/documentary/",
-      "permanent": true
-    },
-    {
-      "source": "/research.html",
-      "destination": "/research/",
-      "permanent": true
-    },
-    {
-      "source": "/journal.html",
-      "destination": "/photo-journal/",
-      "permanent": true
-    },
-    {
-      "source": "/action.html",
-      "destination": "/take-action/",
-      "permanent": true
-    },
-    {
-      "source": "/about.html",
-      "destination": "/about/",
-      "permanent": true
-    },
-    {
-      "source": "/contact.html",
-      "destination": "/contact/",
-      "permanent": true
-    }
-  ]
+  "installCommand": ""
 }
