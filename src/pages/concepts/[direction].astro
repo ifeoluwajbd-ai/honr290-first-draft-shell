@@ -1,0 +1,67 @@
+---
+import Concept from '../../layouts/Concept.astro';
+import photos from '../../../content/photos.json';
+export function getStaticPaths(){
+  return ['river-screen','the-weight-of-water','one-day'].map(direction=>({params:{direction}}));
+}
+const direction=Astro.params.direction;
+const opts = {
+  'river-screen': { name:'River Screen', lead:'riverEnd', second:'collection', credit:'Ogun River at sunset' },
+  'the-weight-of-water': { name:'The Weight of Water', lead:'igbo_borehole', second:'tinda0', credit:'A bicycle used to carry water, Nigeria' },
+  'one-day': { name:'One Day', lead:'atakmawai', second:'broken', credit:'At a borehole in Atakmawai village, Kaduna State' },
+} as const;
+const choice=opts[direction as keyof typeof opts];
+const lead=photos[choice.lead];
+const second=photos[choice.second];
+const chapters=['The Empty Bucket','The Cost of a Choice','The Borehole That Stopped Working','Who Gets a Say?','Beyond the First Drop'];
+---
+<Concept title={choice.name} path={direction} prefix="../../">
+{direction === 'river-screen' && <>
+  <section class="screen-opening">
+    <figure class="screen-plate">
+      <img src={'../../images/'+lead.file} width={lead.width} height={lead.height} alt={lead.alt} fetchpriority="high" />
+      <figcaption>{choice.credit} · <a href={'../../photos/'+choice.lead+'/index.html'}>{lead.author}</a></figcaption>
+    </figure>
+    <div class="screen-title">
+      <p class="scene-label">A documentary from rural Nigeria</p>
+      <h1>When the River<br/>Is the <em>Only Choice</em></h1>
+      <p class="scene-deck">How far can you go for water when the safer source is too far away, too costly, or out of order?</p>
+      <a class="scene-button" href="#at-the-water-point">Enter the story</a>
+    </div>
+  </section>
+  <section id="at-the-water-point" class="screen-sequence">
+    <figure><img src={'../../images/'+second.file} width={second.width} height={second.height} alt={second.alt} loading="lazy" /><figcaption>At a water collection point in northern Nigeria · <a href={'../../photos/'+choice.second+'/index.html'}>{second.author}</a></figcaption></figure>
+    <div><p class="scene-label">The work of getting water</p><h2>Before breakfast, there is water to collect.</h2><p>Amina needs water before she can help at her mother’s stall. Her village is fictional. The decisions she faces draw on published research from rural Nigeria.</p><a class="scene-button" href="../../documentary/index.html#chapter-1">Begin Amina’s story</a></div>
+  </section>
+</>}
+{direction === 'the-weight-of-water' && <>
+  <section class="weight-opening">
+    <div class="weight-leading"><p class="scene-label">A photographic documentary</p><h1><span>When the</span><span>River Is the</span><em>Only Choice</em></h1></div>
+    <figure>
+      <img src={'../../images/'+lead.file} width={lead.width} height={lead.height} alt={lead.alt} fetchpriority="high" />
+      <figcaption>{choice.credit} · <a href={'../../photos/'+choice.lead+'/index.html'}>{lead.author}</a></figcaption>
+    </figure>
+    <div class="weight-caption"><p>A source can be close on a map. Getting its water home is another question.</p><a class="scene-button" href="#weight-sequence">Enter the photographic essay</a></div>
+  </section>
+  <section id="weight-sequence" class="weight-sequence">
+    <div><p class="scene-label">Tinda village, Gombe State</p><h2>At the source</h2><p>Wada and colleagues photographed the main water source in Tinda. Their research gives the photograph context, including the alternatives households could reach or afford.</p><a href="../../photo-journal/index.html#essay">Continue in the Photo Journal</a></div>
+    <figure><img src={'../../images/'+second.file} width={second.width} height={second.height} alt={second.alt} loading="lazy" /><figcaption>Plate 1A, Tinda Village · <a href={'../../photos/'+choice.second+'/index.html'}>{second.author}</a></figcaption></figure>
+  </section>
+</>}
+{direction === 'one-day' && <>
+  <section class="day-opening">
+    <div class="day-title"><p class="scene-label">Rural Nigeria</p><h1>When the River<br/>Is the Only Choice</h1><p>Five chapters with Amina. Her village is fictional. The choices are grounded in research.</p></div>
+    <figure>
+      <img src={'../../images/'+lead.file} width={lead.width} height={lead.height} alt={lead.alt} fetchpriority="high" />
+      <figcaption>{choice.credit} · <a href={'../../photos/'+choice.lead+'/index.html'}>{lead.author}</a></figcaption>
+    </figure>
+    <nav class="day-reel" aria-label="Documentary chapters">
+      <ol>{chapters.map((chapter,i)=><li><a href={'../../documentary/index.html#chapter-'+(i+1)}><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>{chapter}</a></li>)}</ol>
+    </nav>
+  </section>
+  <section class="day-sequence">
+    <figure><img src={'../../images/'+second.file} width={second.width} height={second.height} alt={second.alt} loading="lazy" /><figcaption>A borehole identified by its photographer as nonfunctional · <a href={'../../photos/'+choice.second+'/index.html'}>{second.author}</a></figcaption></figure>
+    <div><p class="scene-label">The evidence behind the chapters</p><h2>What happens when a pump stops?</h2><p>A historical survey of selected Niger Delta communities counted 89 working facilities out of 374 assessed. The photograph shows a separately documented failure.</p><a class="scene-button" href="../../research/index.html#source-ordinioha">Read the facility study</a></div>
+  </section>
+</>}
+</Concept>

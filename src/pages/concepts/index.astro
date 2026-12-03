@@ -1,0 +1,24 @@
+---
+import Concept from '../../layouts/Concept.astro';
+import photos from '../../../content/photos.json';
+const directions=[
+ {path:'river-screen', title:'River Screen', blurb:'A full-screen river sequence gives way to the people collecting water. The title enters over the water, then the next frame moves close enough to see the work.', lens:'Closest to the landscape-led openings in your references.'},
+ {path:'the-weight-of-water', title:'The Weight of Water', blurb:'An uncropped portrait carries the first encounter. The typography sits around the frame like an exhibition wall.', lens:'Best when you want the publication to lead with the person and the photograph.'},
+ {path:'one-day', title:'One Day', blurb:'A sunny, wide first frame and a chapter index let visitors choose where to enter Amina’s day. The page turns directly from a scene to a chapter.', lens:'Best for returning readers and classroom navigation.'},
+];
+const board=['riverEnd','collection','igbo_borehole','atakmawai','broken','tinda0'] as const;
+---
+<Concept title="Review three homepage directions" path="concept-index">
+<header class="concept-index-intro"><p class="scene-label">Art direction review</p><h1>Three ways to<br/>enter the story.</h1><p>Open each working homepage, or compare the desktop and phone captures before choosing a direction.</p><nav aria-label="Review sections"><a href="#directions">Compare the homepages</a><a href="#board">See the mood board</a></nav></header>
+<section id="directions" class="concept-list">
+  {directions.map(item=><article>
+    <div><h2>{item.title}</h2><p>{item.blurb}</p><p>{item.lens}</p><a href={'./'+item.path+'/index.html'} class="scene-button">Open {item.title}</a></div>
+    <div class="concept-captures">
+      <a href={'../concept-captures/'+item.path+'-desktop.jpg'}><img src={'../concept-captures/'+item.path+'-desktop.jpg'} width="1440" height="900" alt={item.title+' at desktop width'} loading="lazy" />Desktop screenshot</a>
+      <a href={'../concept-captures/'+item.path+'-mobile.jpg'}><img src={'../concept-captures/'+item.path+'-mobile.jpg'} width="390" height="844" alt={item.title+' at phone width'} loading="lazy" />Mobile screenshot</a>
+    </div>
+    <p><a href={'../concept-captures/'+item.path+'-tablet.jpg'}>Tablet screenshot</a></p>
+  </article>)}
+</section>
+<section id="board" class="concept-board"><h2>Mood board</h2><p>Original publication photographs, from open water to the people, vessels and facilities it takes to bring it home.</p><div>{board.map(key=><figure><img src={'../images/'+photos[key].file} width={photos[key].width} height={photos[key].height} alt={photos[key].alt} loading="lazy"/><figcaption><a href={'../photos/'+key+'/index.html'}>{photos[key].author}</a> · {photos[key].license}</figcaption></figure>)}</div></section>
+</Concept>

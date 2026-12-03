@@ -1,0 +1,30 @@
+---
+import '../concepts.css';
+interface Props { title:string; path:string; prefix?:string; }
+const {title,path,prefix='../'} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>{title} | When the River Is the Only Choice</title>
+  <link rel="icon" href={prefix+'favicon.png'} type="image/png" />
+</head>
+<body class:list={['concept',path]}>
+  <a class="concept-skip" href="#main">Skip to content</a>
+  <header class="concept-header">
+    <a href={prefix+'concepts/index.html'} class="concept-wordmark">When the River</a>
+    <nav aria-label="Concept navigation">
+      <a href={prefix+'concepts/index.html'}>Compare directions</a>
+      <a href={prefix+'documentary/index.html'}>Documentary</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1"><slot /></main>
+  <footer class="concept-footer">
+    <p>An independent photographic documentary by Ifeoluwa Ajibade.</p>
+    <nav aria-label="Further reading"><a href={prefix+'photo-journal/index.html'}>Photo Journal</a><a href={prefix+'research/index.html'}>Research</a><a href={prefix+'concepts/index.html'}>Compare directions</a></nav>
+  </footer>
+</body>
+</html>
