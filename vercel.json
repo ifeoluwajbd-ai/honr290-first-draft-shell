@@ -6,8 +6,7 @@
   "installCommand": "npm ci",
   "git": {
     "deploymentEnabled": {
-      "publication": false,
-      "publication-astro": false
+      "publication": false
     }
   },
   "redirects": [
@@ -41,5 +40,6 @@
       "destination": "/contact/",
       "permanent": true
     }
-  ]
+  ],
+  "ignoreCommand": "test \"$RIVER_FINAL_PROJECT\" != 1"
 }

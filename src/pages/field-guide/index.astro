@@ -1,0 +1,50 @@
+---
+import Edition from '../../layouts/Edition.astro';
+const scenarios = [
+  {
+    id:'journey', name:'The nearer source is out', picture:'broken',
+    prompt:'A public borehole has stopped working. A household still needs water for the day.',
+    choices:[
+      ['Walk to the river','No purchase is required. The household must account for the walk, the weight of the water, and whether this source is safe for the intended use.'],
+      ['Buy water','This depends on a seller having stock and the household having enough money. Buying water does not by itself establish its source or quality.'],
+    ], finding:'Ordinioha found 89 of 374 inventoried facilities working when assessed in selected Niger Delta communities. This is a historical facility count.',
+    source:'ordinioha', sourceTitle:'Read the Niger Delta facility inventory', chapter:3,
+  },
+  {
+    id:'affordability',name:'Safer water costs more',picture:'tinda0',
+    prompt:'Water is sold nearby, but buying it every day would mean giving up another household expense.',
+    choices:[
+      ['Pay for a nearer supply','The trip may be shorter. The purchase must still fit the household budget every time water is needed.'],
+      ['Use a familiar source','A household may spend less cash at the point of collection. Time, carrying effort and safe use still matter.'],
+    ], finding:'Wada and colleagues described packaged borehole water that many Tinda residents could rarely afford. The finding comes from one study community.',
+    source:'wada', sourceTitle:'Read the Tinda case study', chapter:2,
+  },
+  {
+    id:'maintenance',name:'A repair needs funding',picture:'pump',
+    prompt:'Residents know the pump is broken. The people who can report the fault and the people who can finance the repair may be different.',
+    choices:[
+      ['Ask households to contribute','Local funding can help if people can pay and the fund is accountable. Some repairs still require technicians or more funding than households can provide.'],
+      ['Request outside repair support','An agency or partner may have funds or equipment. Someone must be able to report the fault, follow the request, and communicate progress.'],
+    ], finding:'UNICEF Nigeria reported on a borehole breakdown in Shanga and the challenge of financing repair. The report follows one community’s response.',
+    source:'adebayo', sourceTitle:'Read the Shanga reporting', chapter:4,
+  },
+];
+---
+<Edition title="Field Guide | When the River Is the Only Choice" description="Explore water access decisions through three fictional scenarios grounded in published Nigerian research." route="/field-guide/" prefix="../" photo="tinda0">
+  <header class="edition-journal-intro edition-wrap">
+    <p class="edition-label">Field Guide</p><h1>What can a household actually choose?</h1>
+    <p class="edition-lede">Compare three situations shaped by distance, affordability, and a broken water point. The scenarios are fictional. Each opens onto documented evidence.</p>
+  </header>
+  <div class="edition-guide edition-wrap">
+    {scenarios.map((scenario, i)=><details class="edition-case" id={scenario.id} open={i === 0}>
+      <summary><strong>{scenario.name}</strong></summary>
+      <div class="edition-case-body">
+        <p>{scenario.prompt}</p>
+        <dl>{scenario.choices.map(([choice, tradeoff])=><div><dt>{choice}</dt><dd>{tradeoff}</dd></div>)}</dl>
+        <aside><strong>What the evidence records</strong><p>{scenario.finding}</p><a href={'../research/index.html#source-'+scenario.source}>{scenario.sourceTitle}</a></aside>
+        <p><a href={'../documentary/index.html#chapter-'+scenario.chapter}>Read the related chapter</a> · <a href={'../photos/'+scenario.picture+'/index.html'}>See the related photograph</a></p>
+      </div>
+    </details>)}
+    <p><a href="../classroom/index.html">Use the classroom discussion guide</a></p>
+  </div>
+</Edition>

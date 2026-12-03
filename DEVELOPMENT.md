@@ -2,7 +2,7 @@
 
 ## Framework decision
 
-Astro adds reusable layouts, components and static metadata without browser hydration for the editorial pages. The homepage, Photo Journal and offline landing page put that to use. The existing Python and JavaScript pipeline remains responsible for the long-form reader, study summaries, photo records and atlas. Those pages already carry stable anchors and work without JavaScript. A full second rewrite would create migration work without an equivalent reader benefit. This prototype tests the split pipeline before a production decision.
+Astro adds reusable layouts, components and static metadata without browser hydration for the editorial pages. The homepage, chapter reader, Field Guide, Photo Journal and offline landing page put that to use. The existing Python and JavaScript pipeline remains responsible for the narrative text, study summaries, photo records and atlas. Astro wraps the full narrative in a distinct reading layout with a progress indicator and chapter navigation, and publishes independently shareable trade-off scenarios in the Field Guide. Those pages already carry stable anchors and work without JavaScript. A full second rewrite would create migration work without an equivalent reader benefit. This prototype tests the split pipeline before a production decision.
 
 ## Implemented documentary conventions
 

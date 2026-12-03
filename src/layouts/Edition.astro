@@ -7,14 +7,14 @@ const canonical = Astro.site ? new URL(route, Astro.site).href : undefined;
 const image = Astro.site ? new URL('/images/' + photos[photo].file, Astro.site).href : undefined;
 const links = [
   ['Documentary','documentary/index.html'],['Photo Journal','photo-journal/index.html'],['Research','research/index.html'],
-  ['Map','photo-journal/index.html#map'],['Take Action','take-action/index.html'],
+  ['Field Guide','field-guide/index.html'],['Take Action','take-action/index.html'],
 ];
 const verification = canonical && route === '/' ? [
   ['google-site-verification', process.env.GOOGLE_SITE_VERIFICATION],
   ['msvalidate.01', process.env.BING_SITE_VERIFICATION],
 ] : [];
 const schema = canonical && {
-  '@context':'https://schema.org', '@type':route==='/'?'WebSite':'CollectionPage',
+  '@context':'https://schema.org', '@type':route==='/'?'WebSite':route==='/documentary/'?'Article':'CollectionPage',
   name:title, description, url:canonical, inLanguage:'en', author:{'@type':'Person',name:'Ifeoluwa Ajibade'},
 };
 ---

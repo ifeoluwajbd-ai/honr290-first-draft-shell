@@ -1,0 +1,74 @@
+---
+import { readFileSync } from 'node:fs';
+import Edition from '../../layouts/Edition.astro';
+import Plate from '../../components/Plate.astro';
+const story = readFileSync('.prototype-input/reader.html', 'utf-8');
+const chapters = [
+  ['Before breakfast','The Empty Bucket'],
+  ['Later that morning','The Cost of a Choice'],
+  ['Several weeks later','The Borehole That Stopped Working'],
+  ['After the breakdown','Who Gets a Say?'],
+  ['Two years later','Beyond the First Drop'],
+];
+---
+<Edition title="Amina’s Documentary | When the River Is the Only Choice"
+ description="Follow Amina through five chapters on the time, money and maintenance behind water access in rural Nigeria."
+ route="/documentary/" prefix="../" photo="river">
+  <Fragment slot="head">
+    <link rel="stylesheet" href="../documentary-assets/documentary.css" />
+  </Fragment>
+  <header id="opening" class="edition-reader-open">
+    <div class="edition-wrap edition-reader-intro">
+      <p class="edition-label">The Documentary</p>
+      <h1>Before the day can begin</h1>
+      <p class="edition-lede">Amina has food to prepare, a stall to help run, and an empty container. The first decision is where to go for water.</p>
+      <p>Amina and Àlàáfíà Village are fictional. Published evidence is linked in each chapter.</p>
+      <a class="edition-button" href="#chapter-1">Begin Chapter One</a>
+    </div>
+    <div class="edition-reader-cover" id="photo-river"><Plate image="river" prefix="../" note="Bakin Kogi River at sunrise, Kaduna State." eager /></div>
+  </header>
+  <div class="edition-reader">
+    <aside class="edition-reader-rail">
+      <nav aria-label="Read by chapter">
+        <h2>Read by chapter</h2>
+        <ol>{chapters.map(([time,title],i)=><li><a data-chapter={i+1} href={'#chapter-'+(i+1)}><small>{time}</small><span>{title}</span></a></li>)}</ol>
+        <a href="../field-guide/index.html">Compare the water choices</a>
+      </nav>
+      <progress class="edition-reading-progress" aria-label="Reading progress" max="100" value="0" hidden></progress>
+    </aside>
+    <div class="doc-frame edition-reader-story"><Fragment set:html={story} /></div>
+  </div>
+  <script is:inline>
+    const chapters = Array.from(document.querySelectorAll('.edition-reader-story .chapter'));
+    const links = Array.from(document.querySelectorAll('a[data-chapter]'));
+    const progress = document.querySelector('.edition-reading-progress');
+    const story = document.querySelector('.edition-reader-story');
+    if (progress && story && chapters.length) {
+      progress.hidden = false;
+      let scheduled = false;
+      const update = () => {
+        scheduled = false;
+        const bounds = story.getBoundingClientRect();
+        progress.value = Math.max(0, Math.min(100, 100 * (innerHeight * .25 - bounds.top) / bounds.height));
+        const active = chapters.find(chapter => {
+          const box = chapter.getBoundingClientRect();
+          return box.top <= innerHeight * .38 && box.bottom > innerHeight * .38;
+        });
+        for (const link of links) {
+          if (active && link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      };
+      const render = () => {
+        if (!scheduled) {
+          scheduled = true;
+          requestAnimationFrame(update);
+        }
+      };
+      addEventListener('scroll', render, { passive:true });
+      addEventListener('resize', render);
+      document.addEventListener('toggle', render, true);
+      render();
+    }
+  </script>
+</Edition>
