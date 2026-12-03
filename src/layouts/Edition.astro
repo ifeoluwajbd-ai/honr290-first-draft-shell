@@ -6,9 +6,11 @@ const { title, description, route, prefix, photo = 'collection' } = Astro.props;
 const canonical = Astro.site ? new URL(route, Astro.site).href : undefined;
 const image = Astro.site ? new URL('/images/' + photos[photo].file, Astro.site).href : undefined;
 const links = [
-  ['Documentary','documentary/index.html'],['Photo Journal','photo-journal/index.html'],['Research','research/index.html'],
-  ['Field Guide','field-guide/index.html'],['Take Action','take-action/index.html'],
+  ['Documentary','documentary'], ['Photo Journal','photo-journal'], ['Research','research'],
+  ['Interactive Map','map'], ['Field Guide','field-guide'], ['Take Action','take-action'],
+  ['About','about'], ['Contact','contact'],
 ];
+const section = route === '/' ? 'home' : route.split('/')[1];
 const verification = canonical && route === '/' ? [
   ['google-site-verification', process.env.GOOGLE_SITE_VERIFICATION],
   ['msvalidate.01', process.env.BING_SITE_VERIFICATION],
@@ -34,12 +36,15 @@ const schema = canonical && {
   {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
   <title>{title}</title>
   <slot name="head" />
+  <link rel="stylesheet" href={prefix+"assets/editorial.css"} />
+  <script is:inline src={prefix+"assets/site.js"} defer></script>
 </head>
-<body>
+<body class={'river-edition edition-'+section}>
 <a class="edition-skip" href="#main">Skip to content</a>
 <header class="edition-header">
   <a class="edition-wordmark" href={prefix+'index.html'}><span aria-hidden="true" class="edition-mark"></span>When the River</a>
-  <nav aria-label="Main navigation">{links.map(([label,href])=><a href={prefix+href} aria-current={route==='/photo-journal/' && label==='Photo Journal'?'page':undefined}>{label}</a>)}</nav>
+  <button type="button" class="site-menu" aria-controls="edition-navigation" aria-expanded="false">Menu</button>
+  <nav id="edition-navigation" aria-label="Main navigation">{links.map(([label,href])=><a href={prefix+href+'/index.html'} aria-current={section===href?'page':undefined}>{label}</a>)}</nav>
 </header>
 <main id="main" tabindex="-1"><slot /></main>
 <footer class="edition-footer">

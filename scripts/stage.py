@@ -29,6 +29,6 @@ reader.unlink()
 if origin:
     sitemap = output / 'sitemap.xml'
     text = sitemap.read_text()
-    sitemap.write_text(text.replace('</urlset>',''.join(f'<url><loc>{escape(origin)}/{route}/</loc></url>\n' for route in ('offline', 'field-guide')) + '</urlset>'))
+    sitemap.write_text(text.replace('</urlset>',''.join(f'<url><loc>{escape(origin)}/{route}/</loc></url>\n' for route in ('offline', 'field-guide', 'map')) + '</urlset>'))
 (output/'index.html').unlink()
 journal.unlink()

@@ -1,0 +1,17 @@
+---
+import { readFileSync } from 'node:fs';
+import Edition from '../../layouts/Edition.astro';
+
+const atlas = readFileSync('map-fragment.html', 'utf-8');
+---
+<Edition title="Interactive Map | When the River Is the Only Choice"
+ description="Explore the places documented in research on rural Nigerian water access, through a map and an accessible directory."
+ route="/map/" prefix="../" photo="lokoja">
+  <Fragment slot="head"><link rel="stylesheet" href="../assets/site.css" /></Fragment>
+  <header class="atlas-mast">
+    <p class="edition-label">Water access in Nigeria</p>
+    <h1>Interactive Map</h1>
+    <p>See where researchers sampled rivers, studied household water access, and documented infrastructure.</p>
+  </header>
+  <Fragment set:html={atlas} />
+</Edition>

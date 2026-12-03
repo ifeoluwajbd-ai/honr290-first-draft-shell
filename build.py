@@ -23,7 +23,10 @@ BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
 
 def nav(prefix, active):
     links = []
-    for slug, label in PAGES:
+    navigation = [('documentary','Documentary'), ('photo-journal','Photo Journal'), ('research','Research'),
+                  ('map','Interactive Map'), ('field-guide','Field Guide'), ('take-action','Take Action'),
+                  ('about','About'), ('contact','Contact')]
+    for slug, label in navigation if os.environ.get('RIVER_ASTRO') else PAGES:
         href = prefix + (slug+'/' if slug else '') + 'index.html'
         attrs = ' aria-current="page"' if active == slug else ''
         if slug == 'take-action':
@@ -41,6 +44,9 @@ def page(path, active, title, desc, body, styles=(), scripts=(), image='orle'):
     route = '/' + path.removesuffix('index.html')
     sharing = metadata(route, image, title, desc)
     document = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173a30"><title>{e(title)}</title><meta name="author" content="Ifeoluwa Ajibade"><meta name="description" content="{e(desc,quote=True)}"><meta property="og:title" content="{e(title,quote=True)}"><meta property="og:type" content="website"><meta property="og:description" content="{e(desc,quote=True)}">{sharing}<link rel="icon" href="{prefix}favicon.png" type="image/png"><link rel="stylesheet" href="{prefix}assets/site.css">{css}<script defer src="{prefix}assets/site.js"></script>{js}</head><body>{nav(prefix,active)}<main id="main" tabindex="-1">{body}</main>{footer(prefix)}</body></html>'''
+    if os.environ.get('RIVER_ASTRO'):
+        document = document.replace('</head>', f'<link rel="stylesheet" href="{prefix}assets/editorial.css"></head>')
+        document = document.replace('<body>', f'<body class="river-edition edition-{active or "home"}">')
     write(path,document)
 
 def metadata(path, image, title=None, desc=None):
