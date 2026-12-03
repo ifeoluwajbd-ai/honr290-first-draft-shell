@@ -1,21 +1,46 @@
 # When the River Is the Only Choice
 
-HONR 290 Honors Research Seminar, Towson University · First-draft prototype by Ifeoluwa Ajibade.
+An independent photographic documentary by Ifeoluwa Ajibade about water access in rural Nigeria. The original Vercel project serves the current publication from `main`. The previous draft is preserved in Git under `backup/draft-before-site-consolidation`.
 
-This seven-page academic prototype shows how a research essay on rural Nigerian water access can become a photographic documentary for students. Five chapters follow Amina, a fictional narrator. Bracketed spaces identify planned research, photographs, comparisons and geographic material. The home photograph is credited in its caption, with links to the original image and reuse license.
+## Read online or review locally
 
-## Open the draft
+Live edition: https://honr290-first-draft-shell.vercel.app/
 
-Open public/index.html in a browser. Keep the public directory together. All seven HTML pages, the photograph, the stylesheet and the menu script are included. No install or compilation is required. To review over local HTTP, run the following from the repository root, then open http://localhost:8000.
+Download the ZIP for the `main` branch, extract the whole folder, and open `dist/index.html` in a browser. The documentary, photographs, local map, and research are included. Internet access is needed for original sources and the optional street layer.
 
-    python3 -m http.server 8000 --bind 127.0.0.1 --directory public
+To serve the checked-in build locally:
 
-## Make a change
+```sh
+python3 -m http.server 3000 --bind 127.0.0.1 --directory dist
+```
 
-Start a branch from main. Edit the relevant page in public/ or shared files in public/assets/. Review on a narrow and wide screen, open the mobile menu, follow a chapter link, and expand a Behind the Story section. Open a pull request describing the change and its checks. Keep the full publication in its own repository.
+## Edit and verify
 
-## Connect to Vercel after approval
+Use Python 3.9 or newer and Node.js to regenerate the site, then review the affected pages:
 
-Import this private GitHub repository into a personal Vercel project. Grant access to this repository only. Choose the repository root and the Other framework preset. The checked-in vercel.json serves public/ directly with no install or build command. Use main as the production branch. Once Git integration is active, future pushes can trigger deployments. Review branch and production settings before pushing subsequent work.
+```sh
+python3 build.py
+python3 verify.py
+```
 
-To check the submission link, open the assigned production URL in a signed-out browser on desktop and mobile. Confirm the homepage photograph loads, follow Read the documentary, select Chapter 3, expand Behind the Story and navigate back to Home. Share the verified production URL with the instructor.
+- Home, About, Contact, and common page metadata live in `build.py`.
+- The five chapters and fictional comparisons live in `documentary-source/`.
+- Study summaries, original citations, advocacy resources, and the discussion guide live in `evidence.py`.
+- Photo sources, credit, license, verified dates and captions are in `content/photos.json` and `journal.py`. Keep photographs in `dist/images/` and give each journal item an image and an individual credit page.
+- Map records live in `map-fragment.html`. Offline boundaries, attribution, and Leaflet live in `dist/map-assets/`. Preserve the distinction between a named locality, an approximate study area, and a published coordinate.
+- The bundled styles and scripts under `dist/` are maintained source assets. HTML in `dist/` is generated.
+
+Read [EDITORIAL.md](EDITORIAL.md) for the editorial changes and evidence policy.
+
+## Deploy updates
+
+Build with the live site's origin and verify the generated files before pushing to `main`.
+
+```sh
+python3 build.py --public-origin https://honr290-first-draft-shell.vercel.app
+python3 verify.py
+```
+
+The existing Vercel project serves `dist` with a static configuration. The redirects in `vercel.json` keep older draft page links working.
+
+After publication, open the Photo Journal on the live site and verify that a collection entry opens its full photograph and credit. Older links such as `/journal.html` should redirect to their corresponding publication pages.

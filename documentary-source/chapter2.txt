@@ -1,0 +1,69 @@
+@ The Morning Continues | business
+By late morning, the village is busy.
+People are going about their work. Some are heading to the market, while others are returning home.
+My mother is preparing food for her customers, and I’m trying to help her get everything ready.
+I thought that once I brought water home, I could get on with the rest of my day.
+But it wasn’t that simple.
+@ What Happened Earlier?
+= river
+I brought water home from the river this morning.
+It was close, and I didn’t have to pay for it.
+But I still don’t know whether the water is safe enough for everything we need it for.
+Getting water was one thing. Knowing what we can safely do with it is another.
+= improved
+I went farther to get water from the improved source.
+I’m glad I tried to get safer water, but the trip took time and I had to pay for it.
+Now my mother needs to buy more ingredients for her business, and I’m thinking about the money we’ve already spent.
+= neighbor
+Mama Sade shared some water with us this morning.
+It helped us get through breakfast, but we still don’t have enough for the rest of the day.
+I appreciate her kindness, but I know her family needs water too.
+I can’t keep depending on her every time we run out.
+@ Another Decision
+Mother: “Amina, can you help me finish preparing everything? The customers will start coming soon.”
+I look at the work waiting for me.
+Then I look at our water containers.
+We still have things to do, and we still need to think about water.
+? What should Amina do?
+@ Helping with the Business | business
+> business | Focus on helping her mother with the business.
+I decide to help my mother first.
+We have customers to prepare for, and the money we earn matters to our family.
+I wash what I can, help with the food, and arrange the things we need.
+For a while, I’m too busy to think about anything else.
+Then I notice the water container again.
+It’s getting low.
+I want to focus on our business without having to worry about where the next container of water will come from.
+But that isn’t something I can ignore.
+! What happens when meeting one basic need makes it harder to meet another?
+@ Getting More Water | collection
+> water | Spend more time getting water.
+I tell my mother that I need to get more water before we run out completely.
+She understands, but I can see how much work she still has to do.
+I pick up a container and prepare to leave again.
+As I walk, I think about everything else I could have been doing.
+I could have helped my mother. I could have finished my own errands. I could have had a little time to rest.
+Instead, I’m spending more of the day trying to meet a need that will return tomorrow.
+! How much time should someone have to spend getting something they need every day?
+@ Sharing Responsibilities | homes
+> share | Talk with her mother about dividing the responsibilities.
+I sit beside my mother and explain that we still need to think about water.
+Amina: “Mama, if I go for more water now, I won’t be here to help you finish preparing. What should we do?”
+Mother: “Let’s finish what we can first. Then we’ll decide who can go.”
+We divide the work between us.
+It helps knowing I don’t have to figure everything out alone.
+But even with both of us working together, the same problem remains.
+We still need a reliable source of water.
+! Can families solve a problem that affects an entire community?
+@ What Does Water Really Cost? | homes
+When people talk about the cost of water, I wonder if they only think about money.
+Because water can cost time too.
+It can mean walking farther than you planned, putting off work, or worrying about whether what you’ve collected is safe.
+Sometimes, it means having to choose which responsibility comes first.
+And the hardest part is that none of these choices guarantees that tomorrow will be easier.
+I know people in our village whose situations are different from mine.
+Some live closer to the river. Others have farther to walk.
+Some can afford to pay for water more often than others.
+We may live in the same community, but that doesn’t mean we all have the same options.
+@ Behind the Story | collection
+! When you think about the cost of water, what comes to mind now that might not have occurred to you before?

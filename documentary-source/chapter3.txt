@@ -1,0 +1,82 @@
+@ Finally, Some Good News | facility
+A few weeks ago, people started talking about repairing the old borehole in our village.
+At first, I didn’t want to get my hopes up.
+The borehole had stopped working before, and we’d gotten used to finding water elsewhere.
+But this time, the repairs actually happened.
+I still remember the first morning I went there after it started working again.
+People were standing around with their containers, talking and laughing while they waited.
+When I saw the water flowing, I smiled.
+For once, I wasn’t thinking about how far I would have to walk or how much of my day I would spend looking for water.
+I was just happy that something had finally changed.
+@ Life Gets a Little Easier | business
+For the next few weeks, things were easier.
+I could get water closer to home.
+My mother didn’t have to worry as much about whether we’d have enough for cooking and cleaning.
+And I had more time to help with the business and take care of other things.
+I knew the borehole wouldn’t solve every problem in our village.
+But it made a difference.
+Sometimes, that’s all people want. Something that makes everyday life a little easier.
+@ Not Again | broken
+Then one morning, I went to collect water and found people standing around the borehole.
+Nobody was filling their containers.
+I walked closer.
+Amina: “What’s going on?”
+Resident: “The borehole isn’t working.”
+I stared at the pump.
+Someone had tried using it, but no water came out.
+I felt that familiar disappointment.
+We had only just started getting used to having water nearby.
+And now, here we were again.
+@ Another Decision
+People began discussing what to do.
+Some said we should wait for the people who repaired the borehole to return.
+Others wanted residents to contribute money for repairs.
+A few people were already preparing to go back to the river.
+I understood why everyone was frustrated.
+But I also knew we couldn’t keep going through the same thing without asking what was causing it.
+? The borehole has stopped working. What should Amina do?
+@ Waiting for Repairs | broken
+> wait | Wait for the organization responsible for the repairs to return.
+I decide that we should contact the people responsible for the repairs and wait for their response.
+After all, they were the ones who worked on the borehole.
+Surely, they would know what went wrong.
+But the days pass, and we don’t know when someone will return.
+Meanwhile, our households still need water.
+Some residents travel farther to collect it. Others return to the river.
+I begin to wonder what happens when a community depends on a facility but has no clear way to get it repaired.
+! Who should be responsible for keeping a public water facility working after it has been repaired?
+@ Household Contributions | homes
+> money | Suggest that households contribute money for another repair.
+I suggest that households contribute money so we can arrange another repair.
+Some residents agree immediately.
+Others hesitate.
+Resident: “We all need the water, but not everyone has money to give right now.”
+I understand what they’re saying.
+Even in the same village, our financial situations are different.
+And before asking people to contribute, we still need to know what’s wrong with the borehole and how much the repair will cost.
+I realize that collecting money might help, but it isn’t a complete plan.
+! Should access to a community’s water facility depend on how much residents can afford to contribute?
+@ A Community Meeting | meeting
+> meeting | Ask residents to organize a meeting and find out why the borehole keeps failing.
+I suggest that we organize a meeting.
+Not just to complain about the borehole, but to understand what happened and what we can do next.
+Some residents want to know who was supposed to maintain it.
+Others ask whether anyone inspected the facility after the repairs.
+Someone suggests contacting a technician before deciding what to do.
+For the first time since the borehole stopped working, I feel like we’re asking the right questions.
+But I also realize something.
+Even if we agree on what needs to happen, we may still need outside financial and technical support.
+! What can community participation accomplish, and where is government or organizational support still necessary?
+@ The Problem Is Bigger Than One Repair | broken
+When the borehole started working again, I thought things would finally be different.
+And for a little while, they were.
+But nobody had explained what would happen if it broke again.
+Who would inspect it?
+Who would pay for repairs?
+Who would make sure the problem was fixed properly?
+I had been so happy to see water flowing that I hadn’t thought about those questions.
+Now I couldn’t stop thinking about them.
+Maybe getting a borehole repaired is only one part of the solution.
+Maybe what matters just as much is what happens afterward.
+@ Behind the Story
+! A water facility is installed. People celebrate. But five years later, it no longer works. Was the project successful?
