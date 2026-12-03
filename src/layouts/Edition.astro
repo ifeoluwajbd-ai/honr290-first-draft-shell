@@ -7,12 +7,13 @@ const canonical = Astro.site ? new URL(route, Astro.site).href : undefined;
 const image = Astro.site ? new URL('/images/' + photos[photo].file, Astro.site).href : undefined;
 const links = [
   ['Documentary','documentary/index.html'],['Photo Journal','photo-journal/index.html'],['Research','research/index.html'],
-  ['Field Guide','field-guide/index.html'],['Take Action','take-action/index.html'],
+  ['Map','map/index.html'],['Take Action','take-action/index.html'],
 ];
 const verification = canonical && route === '/' ? [
   ['google-site-verification', process.env.GOOGLE_SITE_VERIFICATION],
   ['msvalidate.01', process.env.BING_SITE_VERIFICATION],
 ] : [];
+const atmosphere = ({ '/':'home','/documentary/':'documentary','/photo-journal/':'journal','/map/':'map','/field-guide/':'guide','/offline/':'offline','/design-review/':'review' } as Record<string,string>)[route] || 'home';
 const schema = canonical && {
   '@context':'https://schema.org', '@type':route==='/'?'WebSite':route==='/documentary/'?'Article':'CollectionPage',
   name:title, description, url:canonical, inLanguage:'en', author:{'@type':'Person',name:'Ifeoluwa Ajibade'},
@@ -25,6 +26,9 @@ const schema = canonical && {
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content={description} />
   <meta name="author" content="Ifeoluwa Ajibade" />
+  <link rel="stylesheet" href={prefix + 'assets/site.css'} />
+  <link rel="stylesheet" href={prefix + 'assets/art-direction.css'} />
+  <script src={prefix + 'assets/site.js'} defer is:inline></script>
   <link rel="icon" type="image/png" href={prefix + 'favicon.png'} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -35,16 +39,17 @@ const schema = canonical && {
   <title>{title}</title>
   <slot name="head" />
 </head>
-<body>
+<body data-edition={atmosphere}>
 <a class="edition-skip" href="#main">Skip to content</a>
-<header class="edition-header">
+<header class="edition-header site-header">
   <a class="edition-wordmark" href={prefix+'index.html'}><span aria-hidden="true" class="edition-mark"></span>When the River</a>
-  <nav aria-label="Main navigation">{links.map(([label,href])=><a href={prefix+href} aria-current={route==='/photo-journal/' && label==='Photo Journal'?'page':undefined}>{label}</a>)}</nav>
+  <button type="button" class="site-menu" aria-controls="site-links" aria-expanded="false">Menu</button>
+  <nav id="site-links" class="site-links" aria-label="Main navigation">{links.map(([label,href])=><a href={prefix+href} class={label==='Take Action'?'site-action':undefined} aria-current={route===('/'+href.replace('index.html',''))?'page':undefined}>{label}</a>)}</nav>
 </header>
 <main id="main" tabindex="-1"><slot /></main>
 <footer class="edition-footer">
   <div><a href={prefix+'index.html'}>When the River Is the Only Choice</a><p>An independent publication by Ifeoluwa Ajibade</p></div>
-  <nav aria-label="More about the publication"><a href={prefix+'about/index.html'}>About</a><a href={prefix+'contact/index.html'}>Contact</a><a href={prefix+'offline/index.html'}>Offline edition</a></nav>
+  <nav aria-label="More about the publication"><a href={prefix+'about/index.html'}>About</a><a href={prefix+'contact/index.html'}>Contact</a><a href={prefix+'field-guide/index.html'}>Field Guide</a><a href={prefix+'offline/index.html'}>Offline edition</a></nav>
 </footer>
 </body>
 </html>

@@ -19,6 +19,7 @@ journal = output / 'photo-journal/index.html'
 parts = journal.read_text().split('<!--archive-start-->')
 if len(parts) != 2 or '<!--archive-end-->' not in parts[1]:
     raise SystemExit('The Photo Journal archive fragment is missing.')
+(stage/'atlas.html').write_text((root/'map-fragment.html').read_text())
 (stage/'archive.html').write_text(parts[1].split('<!--archive-end-->',1)[0])
 reader = output / 'documentary/index.html'
 body = reader.read_text().split('<!--reader-body-->')
@@ -29,6 +30,6 @@ reader.unlink()
 if origin:
     sitemap = output / 'sitemap.xml'
     text = sitemap.read_text()
-    sitemap.write_text(text.replace('</urlset>',''.join(f'<url><loc>{escape(origin)}/{route}/</loc></url>\n' for route in ('offline', 'field-guide')) + '</urlset>'))
+    sitemap.write_text(text.replace('</urlset>',''.join(f'<url><loc>{escape(origin)}/{route}/</loc></url>\n' for route in ('offline', 'field-guide', 'map')) + '</urlset>'))
 (output/'index.html').unlink()
 journal.unlink()

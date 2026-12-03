@@ -1,0 +1,13 @@
+---
+import { readFileSync } from 'node:fs';
+import Edition from '../../layouts/Edition.astro';
+const atlas = readFileSync('.prototype-input/atlas.html','utf-8');
+---
+<Edition title="Study Atlas | When the River Is the Only Choice" description="Explore documented Nigerian communities, river study sites, and reporting areas." route="/map/" prefix="../" photo="orle">
+  <Fragment slot="head"><link rel="stylesheet" href="../journal-assets/journal.css" /></Fragment>
+  <header class="atlas-editorial edition-wrap">
+    <div><p class="edition-label">Study Atlas</p><h1>Read the story through place.</h1></div>
+    <div><p>Follow research and reporting across Nigeria. Switch between a published point, a study area, and a reporting area to see what each kind of location can establish.</p><a href="#map">Open the interactive map</a> · <a href="#location-list">Read the locations in text</a></div>
+  </header>
+  <Fragment set:html={atlas} />
+</Edition>

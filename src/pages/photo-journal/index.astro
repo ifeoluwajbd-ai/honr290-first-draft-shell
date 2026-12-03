@@ -6,14 +6,14 @@ const archive = readFileSync('.prototype-input/archive.html', 'utf-8');
 ---
 <Edition title="Photo Journal | When the River Is the Only Choice" description="A photographic essay and searchable archive about water sources, collection and infrastructure in Nigeria." route="/photo-journal/" prefix="../" photo="tinda0">
 <Fragment slot="head">
-  <link rel="stylesheet" href="../assets/site.css" />
   <link rel="stylesheet" href="../journal-assets/journal.css" />
   <script src="../journal-assets/journal.js" defer is:inline></script>
 </Fragment>
 <header class="edition-journal-intro edition-wrap">
-  <p class="edition-label">Photo Journal</p><h1>Getting water.<br/>Keeping it flowing.</h1>
+  <p class="edition-label">Photo Journal</p><h1>Getting water. <br/>Keeping it flowing.</h1>
   <p class="edition-lede">A sequence of photographs about where water comes from, who carries it, and what remains when a pump stops working.</p>
-  <nav aria-label="Photo Journal contents"><a href="#essay">Read the photo essay</a><a href="#photographs">Search the archive</a><a href="#map">Explore the map</a></nav>
+  <nav aria-label="Photo Journal contents"><a href="#essay">Read the photo essay</a><a href="#photographs">Search the archive</a><a href="../map/index.html">Open the full atlas</a></nav>
+  <Plate image="distance" prefix="../" note="Children carrying water home, Nigeria. Exact locality unreported." />
 </header>
 <section class="edition-essay" id="essay" aria-label="Photo essay">
   <article class="edition-essay-wide edition-wrap">
@@ -28,6 +28,10 @@ const archive = readFileSync('.prototype-input/archive.html', 'utf-8');
   <article class="edition-essay-wide edition-essay-reverse edition-wrap">
     <div><p class="edition-label">Facility reliability</p><h2>When the pump stops</h2><p>The photographer identified the borehole here as nonfunctional. In a separate study in the Niger Delta, Ordinioha inventoried which facilities still worked. In Shanga, Yobe State, UNICEF documented the practical problem that comes next: how a community funds a repair.</p><a href="../research/index.html#source-adebayo">Read about the Shanga repair</a></div>
     <Plate image="broken" prefix="../" note="A borehole described as nonfunctional by its photographer." />
+  </article>
+  <article class="edition-essay-wide edition-essay-response edition-wrap">
+    <div><p class="edition-label">Fudawa/Gondola, Plateau State</p><h2>What opens must keep working</h2><p>At the opening of a tap-water project in Jos, residents and project organizers gathered around the new water point. An opening records access at one moment. The next questions are who can report a fault, who funds a repair, and what residents can do while they wait.</p><a href="../take-action/index.html">Use these questions in a discussion</a></div>
+    <Plate image="commission" prefix="../" note="Opening of a tap-water project in Fudawa/Gondola, Jos." />
   </article>
 </section>
 <Fragment set:html={archive} />

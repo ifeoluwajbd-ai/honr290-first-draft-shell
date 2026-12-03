@@ -1,0 +1,43 @@
+---
+import Edition from '../../layouts/Edition.astro';
+import photos from '../../../content/photos.json';
+const plates = [
+  ['river','Water at dawn','#102c36'],['tinda0','Study-site evidence','#adba97'],
+  ['igbo_borehole','Water carried home','#b28056'],['broken','A facility out of use','#774c3c'],
+  ['atakmawai','A place to collect water','#dfc192'],['commission','A water point opens','#ece2cd'],
+] as const;
+---
+<Edition title="Art direction review | When the River Is the Only Choice" description="Three visual approaches to the documentary and a mood board drawn from its verified photographs." route="/design-review/" prefix="../">
+  <Fragment slot="head"><meta name="robots" content="noindex,nofollow" /></Fragment>
+  <header class="review-intro"><p class="edition-label">Art direction review</p><h1>One documentary.<br />Three visual approaches.</h1><p>Compare the approaches on the same subject, then visit the selected website direction.</p><nav aria-label="Review sections"><a href="#mood-board">Mood board</a><a href="#waterline">Waterline</a><a href="#field-notes">Field Notes</a><a href="#distance">The Distance</a><a href="../index.html">Open the selected direction</a></nav></header>
+  <section class="review-board" id="mood-board" aria-labelledby="mood-title">
+    <h2 id="mood-title">Mood board</h2>
+    <div>{plates.map(([key,label,color])=><figure><img src={'../images/'+photos[key].file} alt={photos[key].alt} width={photos[key].width} height={photos[key].height} loading="lazy" /><figcaption><i aria-hidden="true" style={{backgroundColor:color}}></i><a href={'../photos/'+key+'/index.html'}>{label}</a></figcaption></figure>)}</div>
+  </section>
+  <section class="review-sample" id="waterline" aria-labelledby="waterline-title">
+    <header><h2 id="waterline-title">Waterline</h2><p>The selected direction. A photograph carries the opening, then the site moves between film-like scenes and quieter evidence pages. The risk is reduced legibility over a photograph, so text and controls sit on solid color.</p></header>
+    <div class="mock mock-water">
+      <img src="../images/collection.webp" width="787" height="1050" alt={photos.collection.alt} />
+      <div><p>Rural Nigeria</p><strong>When the River<br/>Is the <em>Only Choice</em></strong></div>
+      <small>Water collection in northern Nigeria · <a href="../photos/collection/index.html">Shamus08</a></small>
+    </div>
+  </section>
+  <section class="review-sample" id="field-notes" aria-labelledby="notes-title">
+    <header><h2 id="notes-title">Field Notes</h2><p>A magazine spread puts observation, caption and evidence on the same footing. The clear structure works well for research but makes the opening feel more like a desk than a story.</p></header>
+    <div class="mock mock-notes">
+      <header><p>Water access in rural Nigeria</p><strong>When the River Is the Only Choice</strong></header>
+      <div><p>What makes water a real option?</p><p>A source must be reachable, affordable and working when someone arrives.</p></div>
+      <img data-editorial-plate src="../images/tinda0.webp" width="703" height="768" alt={photos.tinda0.alt} />
+      <small><a href="../photos/tinda0/index.html">Tinda Village · Wada et al.</a></small>
+    </div>
+  </section>
+  <section class="review-sample" id="distance" aria-labelledby="distance-title">
+    <header><h2 id="distance-title">The Distance</h2><p>An illustrated editorial index begins with transport and frames access as a journey. Its hard divisions and display type work for comparisons, but the strong graphic treatment can pull attention away from faces and scenes.</p></header>
+    <div class="mock mock-distance">
+      <img data-editorial-plate src="../images/igbo_borehole.webp" width="900" height="1200" alt={photos.igbo_borehole.alt} />
+      <div><p>Collection and transport</p><strong>How far does<br/>water travel?</strong><p>From the source to the household</p></div>
+      <small><a href="../photos/igbo_borehole/index.html">Bicycle transport · Iwuala Lucy</a></small>
+    </div>
+  </section>
+  <p class="review-exit"><a href="../index.html">Open the full Waterline redesign</a></p>
+</Edition>

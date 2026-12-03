@@ -16,7 +16,7 @@ EMAIL = json.loads((ROOT / 'content/contact.json').read_text())['email']
 TITLE = 'When the River Is the Only Choice'
 ORIGIN = ''
 REVIEW = True
-PAGES = [('','Home'),('documentary','Documentary'),('research','Research'),('photo-journal','Photo Journal'),('about','About'),('contact','Contact'),('take-action','Take Action')]
+PAGES = [('documentary','Documentary'),('photo-journal','Photo Journal'),('research','Research'),('map','Map'),('take-action','Take Action')]
 MARK = '<span class="river-mark" aria-hidden="true"><i></i><i></i><i></i></span>'
 PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>'
 BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v13c-4-1-7 0-9 2-2-2-5-3-9-2zM12 7v13"/></svg>'
@@ -32,7 +32,7 @@ def nav(prefix, active):
     return f'''<a class="site-skip" href="#main">Skip to content</a><header class="site-header"><a class="site-brand" href="{prefix}index.html">{MARK}When the River</a><button type="button" class="site-menu" aria-controls="site-links" aria-expanded="false">Menu</button><nav class="site-links" id="site-links" aria-label="Main navigation">{''.join(links)}</nav></header>'''
 
 def footer(prefix):
-    return f'''<footer class="site-footer"><div><a class="site-brand" href="{prefix}index.html">When the River Is the Only Choice</a><small>Independent publication by Ifeoluwa Ajibade</small></div><div class="foot-links"><a href="{prefix}documentary/index.html#credits">Photo credits</a><a href="{prefix}about/index.html#privacy">Privacy</a><a href="{prefix}contact/index.html">Contact the editor</a></div></footer>'''
+    return f'''<footer class="site-footer"><div><a class="site-brand" href="{prefix}index.html">When the River Is the Only Choice</a><small>Independent publication by Ifeoluwa Ajibade</small></div><div class="foot-links"><a href="{prefix}about/index.html">About</a><a href="{prefix}documentary/index.html#credits">Photo credits</a><a href="{prefix}about/index.html#privacy">Privacy</a><a href="{prefix}contact/index.html">Contact the editor</a></div></footer>'''
 
 def page(path, active, title, desc, body, styles=(), scripts=(), image='orle'):
     prefix = '../' * len(Path(path).parent.parts)
@@ -40,7 +40,7 @@ def page(path, active, title, desc, body, styles=(), scripts=(), image='orle'):
     js = ''.join(f'<script defer src="{prefix}{s}"></script>' for s in scripts)
     route = '/' + path.removesuffix('index.html')
     sharing = metadata(route, image, title, desc)
-    document = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173a30"><title>{e(title)}</title><meta name="author" content="Ifeoluwa Ajibade"><meta name="description" content="{e(desc,quote=True)}"><meta property="og:title" content="{e(title,quote=True)}"><meta property="og:type" content="website"><meta property="og:description" content="{e(desc,quote=True)}">{sharing}<link rel="icon" href="{prefix}favicon.png" type="image/png"><link rel="stylesheet" href="{prefix}assets/site.css">{css}<script defer src="{prefix}assets/site.js"></script>{js}</head><body>{nav(prefix,active)}<main id="main" tabindex="-1">{body}</main>{footer(prefix)}</body></html>'''
+    document = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173a30"><title>{e(title)}</title><meta name="author" content="Ifeoluwa Ajibade"><meta name="description" content="{e(desc,quote=True)}"><meta property="og:title" content="{e(title,quote=True)}"><meta property="og:type" content="website"><meta property="og:description" content="{e(desc,quote=True)}">{sharing}<link rel="icon" href="{prefix}favicon.png" type="image/png"><link rel="stylesheet" href="{prefix}assets/site.css">{css}<link rel="stylesheet" href="{prefix}assets/art-direction.css"><script defer src="{prefix}assets/site.js"></script>{js}</head><body data-edition="{e(active,quote=True)}">{nav(prefix,active)}<main id="main" tabindex="-1">{body}</main>{footer(prefix)}</body></html>'''
     write(path,document)
 
 def metadata(path, image, title=None, desc=None):
