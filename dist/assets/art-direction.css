@@ -59,7 +59,7 @@ body[data-edition=documentary] .edition-reader-story .chapter .photo.wide img{ma
 body[data-edition=journal] .edition-journal-intro{
  width:100%;padding:clamp(2rem,7vw,7rem) clamp(1.4rem,6vw,6.75rem);display:grid;gap:1rem clamp(1.75rem,5vw,5rem);grid-template-columns:1.05fr .95fr;align-items:center
 }
-body[data-edition=journal] .edition-journal-intro :is(.edition-label,.edition-lede,nav){grid-column:1}
+body[data-edition=journal] .edition-journal-intro :is(.edition-label,.edition-lede){grid-column:1}
 body[data-edition=journal] .edition-journal-intro .edition-plate{grid-column:2;grid-row:1/span 4;align-self:stretch}
 body[data-edition=journal] .edition-journal-intro img{height:clamp(17rem,35vw,34rem);object-fit:cover;object-position:center 58%}
 body[data-edition=journal] .edition-journal-intro h1{font:400 clamp(4rem,9vw,10rem)/.8 var(--display);letter-spacing:-.016em}
