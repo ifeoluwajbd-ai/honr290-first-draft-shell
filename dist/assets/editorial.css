@@ -13,11 +13,16 @@
 .river-edition {
   --display: Instrument, Georgia, serif;
   --gutter: clamp(1.25rem, 5vw, 6rem);
-  --paper: #f3eee3;
-  --ink: #1d3029;
-  --mast: #152b28;
-  --mast-ink: #fbf5e9;
-  --edge: #a9b4a7;
+  --paper: #f6f3eb;
+  --paper-shade: #ece8dd;
+  --ink: #192f30;
+  --muted: #455956;
+  --river: #275653;
+  --mast: #102629;
+  --mast-ink: #fff6e7;
+  --edge: #b8bcb0;
+  --gold: #ebd0a0;
+  --deep-water: #19383a;
 }
 .river-edition :is(.edition-header,.site-header) {
   position: relative;
@@ -39,19 +44,18 @@
 .river-edition :is(.edition-header nav a,.site-links a) { color: inherit; font-size: .83rem; font-weight: 600; }
 .river-edition .site-links a.site-action { padding: 0; min-height: 44px; background: none; }
 .river-edition .site-menu { color: inherit; background: transparent; border: 1px solid currentColor; min-height: 40px; padding-inline: .8rem; font: inherit; }
-.river-edition :is(.edition-footer,.site-footer) { background: #122b29; color: #fff5e6; }
+.river-edition :is(.edition-footer,.site-footer) { background: var(--mast); color: var(--mast-ink); }
 .river-edition :is(.edition-footer,.site-footer) a { color: inherit; }
 .river-edition :is(h1,.edition-thesis h2,.edition-chapters h2,.edition-essay h2,.home-human h2) {
   font-family: var(--display);
   letter-spacing: -.025em;
 }
-.river-edition .edition-button { gap: 1rem; background: #ebd0a0; color: #132b29; }
+.river-edition .edition-button { gap: 1rem; background: var(--gold); color: #132b29; }
 .river-edition :is(.edition-button,.site-menu):focus-visible { outline-color: #ad7439; }
 .river-edition .edition-label { font-size: .75rem; letter-spacing: .15em; }
 .river-edition :is(.edition-plate figcaption,figcaption a) { overflow-wrap: anywhere; }
 
 /* River Screen. The river stays visible above the title and beneath the credit. */
-.edition-home { --mast: #102629; --paper: #f1e8d7; --ink: #182f30; }
 .edition-home .edition-opening {
   position: relative;
   display: flex;
@@ -101,45 +105,39 @@
   gap: clamp(1.5rem,7vw,8rem);
   padding: clamp(3rem,8vw,8rem) var(--gutter);
   align-items: center;
-  background: #102c30;
-  color: #fff3dd;
+  background: var(--deep-water);
+  color: var(--mast-ink);
 }
 .home-human .edition-plate { max-width: 35rem; margin: auto; }
 .home-human .edition-plate img { max-height: 42rem; max-width: 100%; width: auto; }
 .home-human h2 { font-size: clamp(3rem,7.3vw,7.2rem); line-height: .9; font-weight: 400; margin: 0; }
 .home-human p:not(.edition-label) { max-width: 38ch; margin: 1.4rem 0; }
 
-/* Documentary. Warm chapter cards punctuate the original reader. */
-.edition-documentary { --paper: #f2e2ce; --ink: #35281f; --mast: #37271f; --edge: #ae927b; }
+/* Documentary */
 .edition-documentary .edition-reader-open {
   grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr);
-  background: #5a392a;
-  color: #fff1df;
+  background: var(--deep-water);
+  color: var(--mast-ink);
 }
 .edition-documentary .edition-reader-intro { width: min(100% - 2 * var(--gutter),52rem); padding-block: clamp(3rem,8vw,8rem); }
 .edition-documentary .edition-reader-intro h1 { max-width: 11ch; line-height: .9; letter-spacing: -.025em; }
 .edition-documentary .edition-reader-cover img { object-position: 55%; }
-.edition-documentary .edition-reader-cover figcaption { background: #3c2b25; }
-.edition-documentary .edition-reader-rail a:is(:hover,[aria-current]) { background: #e2cbb0; }
+.edition-documentary .edition-reader-cover figcaption { background: var(--mast); }
+.edition-documentary .edition-reader-rail a:is(:hover,[aria-current]) { background: var(--paper-shade); }
 .edition-documentary .chapter-head {
-  background: var(--chapter,#49332b);
-  color: #fff8eb;
+  background: var(--deep-water);
+  color: var(--mast-ink);
   padding: clamp(2rem,6vw,6rem);
   border: 0;
 }
 .edition-documentary .chapter-head :is(.eyebrow,.dek,.fiction,h2) { color: inherit; }
 .edition-documentary .chapter-head h2 { font: 400 clamp(3rem,6.5vw,7rem)/.92 var(--display); }
-.edition-documentary #chapter-2 { --chapter: #75442f; }
-.edition-documentary #chapter-3 { --chapter: #3b2d2a; }
-.edition-documentary #chapter-4 { --chapter: #584b2c; }
-.edition-documentary #chapter-5 { --chapter: #34493b; }
 
 /* Journal. A portrait hangs against charcoal; the archive returns to paper. */
-.edition-photo-journal { --paper: #f1ebd9; --ink: #262b22; --mast: #22251d; }
 .edition-photo-journal .edition-journal-intro {
   width: 100%;
-  color: #f8edd7;
-  background: #24271f;
+  color: var(--mast-ink);
+  background: var(--mast);
   padding: clamp(2rem,5.5vw,6rem) var(--gutter);
   display: grid;
   grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr);
@@ -148,29 +146,27 @@
 }
 .edition-photo-journal .edition-journal-intro h1 { font-size: clamp(3.9rem,8.9vw,9rem); color: inherit; line-height: .85; text-wrap: initial; }
 .edition-photo-journal .edition-journal-intro .edition-plate { justify-self: center; max-width: 28rem; }
-.edition-photo-journal .edition-journal-intro img { width: auto; max-height: min(65svh,44rem); border: .65rem solid #e6d9bd; }
-.edition-photo-journal .edition-essay { background: #dcdcc3; }
+.edition-photo-journal .edition-journal-intro img { width: auto; max-height: min(65svh,44rem); border: .65rem solid var(--paper-shade); }
+.edition-photo-journal .edition-essay { background: var(--paper); }
 .edition-photo-journal .edition-essay-wide { grid-template-columns: minmax(0,.72fr) minmax(0,1.28fr); }
 .edition-photo-journal .edition-essay-reverse { grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); }
-.edition-photo-journal .edition-essay-pair .edition-plate img { background: #bfc3a6; }
+.edition-photo-journal .edition-essay-pair .edition-plate img { background: var(--paper-shade); }
 .edition-photo-journal .edition-journal-intro a { color: inherit; }
 
-/* Research. A slate archive, with a full-width reference band and a compact source portrait. */
-.edition-research { --paper: #edf0f2; --ink: #172b41; --muted: #3b5165; --river: #244b6a; --mast: #16283c; }
+/* Research */
 .edition-research .re-header {
   grid-template-columns: minmax(0,1fr) minmax(0,.36fr);
   padding: clamp(2.6rem,7vw,7.5rem) 0;
-  border-bottom: 2px solid #9baab9;
+  border-bottom: 2px solid var(--edge);
 }
 .edition-research .re-header h1 { font-size: clamp(3.5rem,9.8vw,10rem); max-width: none; line-height: .86; }
 .edition-research .re-header img { max-height: 17rem; }
-.edition-research .evidence-brief { background: #213a53; color: #fff; padding: clamp(1.4rem,4vw,4rem); margin-top: 1.5rem; }
+.edition-research .evidence-brief { background: var(--deep-water); color: #fff; padding: clamp(1.4rem,4vw,4rem); margin-top: 1.5rem; }
 .edition-research .evidence-brief :is(a,.kicker,.brief-scope) { color: inherit; }
-.edition-research .re-methods { background: #e1e8ed; color: #172b41; border-color: #426785; }
+.edition-research .re-methods { background: var(--paper-shade); color: var(--ink); border-color: var(--river); }
 
 /* Atlas. The working map and its source notes share a single field sheet. */
-.edition-map { --paper: #e9eddd; --ink: #23392d; --mast: #182f26; --river: #24513a; }
-.atlas-mast { padding: clamp(2rem,4vw,4rem) var(--gutter); background: #244335; color: #f6f1de; }
+.atlas-mast { padding: clamp(2rem,4vw,4rem) var(--gutter); background: var(--deep-water); color: var(--mast-ink); }
 .atlas-mast h1 { font: 400 clamp(3.75rem,7vw,7rem)/.9 var(--display); margin: 0; }
 .atlas-mast > p:last-child { max-width: 49ch; margin-top: 1.25rem; }
 .edition-map .river-atlas,.edition-map .photo-places { width: min(100% - 2 * var(--gutter),81rem); margin-inline: auto; }
@@ -178,26 +174,23 @@
 .edition-map #river-map-canvas { outline: 1px solid #546951; }
 .edition-map .photo-places { padding-block: 2rem 4rem; }
 
-/* Action. Sunlit greens, a wide group photograph and three readable rows. */
-.edition-take-action { --paper: #eef1d7; --ink: #223e2a; --muted: #3d5b40; --mast: #264632; }
-.edition-take-action .ea-action .re-header { grid-template-columns: .75fr 1.25fr; border-bottom: 3px solid #7a8554; }
+/* Take Action */
+.edition-take-action .ea-action .re-header { grid-template-columns: .75fr 1.25fr; border-bottom: 3px solid var(--edge); }
 .edition-take-action .re-header h1 { font-size: clamp(3.6rem,8.3vw,8.8rem); line-height: .88; }
 .edition-take-action .re-header figure img { max-height: 34rem; object-fit: cover; object-position: center; }
 .edition-take-action .ea-panels { display: block; }
-.edition-take-action .ea-panels article { display: grid; grid-template-columns: minmax(8rem,.32fr) 1fr; border: 0; border-bottom: 1px solid #8c9974; background: transparent; }
-.edition-take-action .ea-art { height: auto; min-height: 7rem; background: #dbbd71; color: #224030; }
+.edition-take-action .ea-panels article { display: grid; grid-template-columns: minmax(8rem,.32fr) 1fr; border: 0; border-bottom: 1px solid var(--edge); background: transparent; }
+.edition-take-action .ea-art { height: auto; min-height: 7rem; background: var(--paper-shade); color: var(--ink); }
 .edition-take-action .ea-copy { color: inherit; }
 
 /* Notes from the editor. Uncoated paper and open margins. */
-.edition-about,.edition-contact { --paper: #f4e7d7; --ink: #432f27; --muted: #604b3c; --river: #764329; --mast: #433129; }
 .edition-about .editorial-intro,.edition-contact .editorial-intro { padding: clamp(3rem,7vw,6rem) 0; }
-.edition-about .editorial-intro { border-bottom: 1px solid #aa8776; }
+.edition-about .editorial-intro { border-bottom: 1px solid var(--edge); }
 .edition-about .editorial-intro h1,.edition-contact .editorial-intro h1 { font-size: clamp(3.7rem,8.8vw,9rem); line-height: .9; }
 .edition-about .about-text { display: block; }
 .edition-about .editorial-copy section { max-width: none; display: grid; grid-template-columns: minmax(0,.4fr) minmax(0,1fr); column-gap: clamp(1.3rem,5vw,5rem); }
 .edition-about .editorial-copy section p { grid-column: 2; }
 .edition-about .editorial-copy section h2 { font: 400 clamp(1.8rem,3.8vw,3.5rem)/1 var(--display); }
-.edition-contact { --paper: #f6efe4; }
 .edition-contact .contact-grid { align-items: start; }
 .edition-contact .editorial-intro .intro { max-width: 41ch; }
 @media (min-width: 950px) {
@@ -206,17 +199,29 @@
   .edition-contact .contact-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .edition-contact .editorial-intro h1 { max-width: 8ch; }
 }
-.edition-contact .note-form { padding: clamp(1rem,3vw,3rem); background: #fdf9f1; border: 1px solid #ab8a77; border-radius: 0; }
-.edition-contact .contact-grid aside { background: #e9d4be; border: 0; border-top: .35rem solid #895f48; }
+.edition-contact .note-form { padding: clamp(1rem,3vw,3rem); background: #fffdf7; border: 1px solid var(--edge); border-radius: 0; }
+.edition-contact .contact-grid aside { background: var(--paper-shade); border: 0; border-top: .35rem solid var(--river); }
 .edition-contact .note-actions button { border-radius: 0; }
 
 /* Companion materials. */
-.edition-field-guide { --paper: #f2e8cc; --ink: #263725; --mast: #323d28; }
-.edition-field-guide .edition-journal-intro { border-bottom: 2px solid #a4a47f; margin-bottom: 2rem; }
+.edition-field-guide .edition-journal-intro { border-bottom: 2px solid var(--edge); margin-bottom: 2rem; }
 .edition-field-guide .edition-journal-intro h1 { max-width: 12ch; text-wrap: initial; }
-.edition-field-guide .edition-case { border-bottom: 1px solid #969b77; }
-.edition-offline { --paper: #e8eee5; --mast: #263c34; }
-.edition-classroom { --paper: #f4eddd; --mast: #473c28; }
+.edition-field-guide .edition-case { border-bottom: 1px solid var(--edge); }
+
+
+.river-edition :is(.edition-paths,.edition-case aside,.jr-filter,.jr-scope,.river-atlas .river-location-card) {
+  background: var(--paper-shade);
+}
+.edition-documentary .edition-reader-story {
+  --paper: #f6f3eb;
+  --white: #fffdf7;
+  --deep: #102629;
+  --river: #275653;
+  --accent: #ebd0a0;
+}
+.edition-documentary .chapter-head .eyebrow { color: var(--gold); }
+.edition-research .evidence-brief { border-inline-start-color: var(--gold); }
+.edition-take-action .ea-art { border-inline-start: 3px solid var(--gold); }
 
 @media (max-width: 760px) {
   .river-edition :is(.edition-header,.site-header) { gap: .25rem .8rem; }
